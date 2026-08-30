@@ -4,6 +4,7 @@ import AboutSection from '@/components/home/AboutSection';
 import FeaturedProperties from '@/components/home/FeaturedProperties';
 import OffersSection from '@/components/home/OffersSection';
 import ContactLinksSection from '@/components/home/ContactLinksSection';
+import SpecialPromoSection from '@/components/home/SpecialPromoSection';
 
 // إعادة توليد الصفحة كل 60 ثانية لضمان ظهور آخر تعديلات لوحة الإدارة بسرعة
 export const revalidate = 60;
@@ -14,6 +15,7 @@ export default async function HomePage() {
   const [
     { data: settingsRows },
     { data: aboutBlock },
+    { data: specialBlock },
     { data: featuredProperties },
     { data: offers },
     { data: socialLinks },
@@ -23,6 +25,14 @@ export default async function HomePage() {
       .from('content_blocks')
       .select('*')
       .eq('placement', 'home')
+      .eq('is_active', true)
+      .order('sort_order')
+      .limit(1)
+      .maybeSingle(),
+    supabase
+      .from('content_blocks')
+      .select('*')
+      .eq('placement', 'special')
       .eq('is_active', true)
       .order('sort_order')
       .limit(1)
@@ -61,6 +71,7 @@ export default async function HomePage() {
       />
       <AboutSection block={aboutBlock ?? null} />
       <FeaturedProperties properties={featuredProperties ?? []} />
+      <SpecialPromoSection block={specialBlock ?? null} />
       <OffersSection offers={offers ?? []} />
       <ContactLinksSection links={socialLinks ?? []} />
     </>

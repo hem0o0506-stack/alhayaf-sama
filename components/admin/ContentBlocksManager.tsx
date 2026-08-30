@@ -11,11 +11,11 @@ import {
 import type { ContentBlock } from '@/types/database.types';
 
 const PLACEMENTS = [
-  { value: 'home', label: 'الصفحة الرئيسية (نبذة عن المكتب)' },
-  { value: 'offers', label: 'صفحة العروض' },
-  { value: 'banner', label: 'Banner' },
-  { value: 'announcement', label: 'إعلان' },
-  { value: 'special', label: 'قسم خاص' },
+  { value: 'home', label: 'الصفحة الرئيسية — قسم "نبذة عن المكتب"' },
+  { value: 'special', label: 'الصفحة الرئيسية — قسم مميز إضافي (بعد العقارات المميزة)' },
+  { value: 'offers', label: 'أعلى صفحة العروض (نص تعريفي)' },
+  { value: 'banner', label: 'شريط إعلاني أعلى كل صفحات الموقع' },
+  { value: 'announcement', label: 'إعلان أعلى كل صفحات الموقع (نفس شكل البانر)' },
 ];
 
 export default function ContentBlocksManager({

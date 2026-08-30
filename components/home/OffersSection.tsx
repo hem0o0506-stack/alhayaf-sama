@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import AnimatedSection from '@/components/ui/AnimatedSection';
+import { formatPrice } from '@/lib/utils';
 import type { Offer } from '@/types/database.types';
 
 export default function OffersSection({ offers }: { offers: Offer[] }) {
@@ -23,7 +24,10 @@ export default function OffersSection({ offers }: { offers: Offer[] }) {
             delay={i * 0.08}
             className="w-[85%] shrink-0 snap-start sm:w-[45%] lg:w-[32%]"
           >
-            <div className="card-base group relative overflow-hidden hover:border-brand-gold/40 hover:shadow-glow">
+            <Link
+              href={`/offers/${offer.id}`}
+              className="card-base group relative block overflow-hidden hover:border-brand-gold/40 hover:shadow-glow"
+            >
               <div className="relative aspect-video overflow-hidden">
                 {offer.image_url ? (
                   <Image
@@ -40,23 +44,22 @@ export default function OffersSection({ offers }: { offers: Offer[] }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-black to-transparent" />
               </div>
               <div className="p-4">
-                <h3 className="font-bold text-brand-gold">{offer.title}</h3>
+                <h3 className="font-bold text-brand-gold group-hover:underline">
+                  {offer.title}
+                </h3>
+                {offer.price && (
+                  <p className="mt-1 font-bold text-white">{formatPrice(offer.price)}</p>
+                )}
                 {offer.description && (
                   <p className="mt-2 line-clamp-2 text-sm text-white/60">
                     {offer.description}
                   </p>
                 )}
-                {offer.external_url && (
-                  <Link
-                    href={offer.external_url}
-                    target="_blank"
-                    className="mt-3 inline-block text-sm text-brand-gold hover:underline"
-                  >
-                    اكتشف المزيد ←
-                  </Link>
-                )}
+                <span className="mt-3 inline-block text-sm text-brand-gold">
+                  عرض التفاصيل ←
+                </span>
               </div>
-            </div>
+            </Link>
           </AnimatedSection>
         ))}
       </div>

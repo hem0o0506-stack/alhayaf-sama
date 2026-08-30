@@ -3,10 +3,11 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import Button from '@/components/ui/Button';
+import OfferGalleryUploader from '@/components/admin/OfferGalleryUploader';
 import { createOffer, updateOffer } from '@/app/admin/(dashboard)/offers/actions';
-import type { Offer } from '@/types/database.types';
+import type { OfferWithImages } from '@/types/database.types';
 
-export default function OfferForm({ offer }: { offer?: Offer }) {
+export default function OfferForm({ offer }: { offer?: OfferWithImages }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -52,16 +53,34 @@ export default function OfferForm({ offer }: { offer?: Offer }) {
         />
       </div>
 
+      <div>
+        <label className={labelClass}>السعر (اختياري)</label>
+        <input
+          name="price"
+          type="number"
+          placeholder="اتركه فارغاً إن لم يكن للعرض سعر محدد"
+          defaultValue={offer?.price ?? ''}
+          className={inputClass}
+        />
+      </div>
+
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
-          <label className={labelClass}>صورة العرض</label>
+          <label className={labelClass}>الصورة الرئيسية (تظهر في البطاقات)</label>
           <input type="file" name="image" accept="image/*" className={inputClass} />
+          {offer?.image_url && (
+            <p className="mt-1 truncate text-xs text-white/40">
+              الصورة الحالية محفوظة — اختر صورة جديدة فقط لاستبدالها
+            </p>
+          )}
         </div>
         <div>
           <label className={labelClass}>فيديو العرض (اختياري)</label>
           <input type="file" name="video" accept="video/*" className={inputClass} />
         </div>
       </div>
+
+      <OfferGalleryUploader existingImages={offer?.offer_images ?? []} />
 
       <div>
         <label className={labelClass}>رابط خارجي (اختياري)</label>

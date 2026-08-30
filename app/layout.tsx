@@ -3,6 +3,7 @@ import { Cairo } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import SiteBanner from '@/components/shared/SiteBanner';
 
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
@@ -30,6 +31,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={cairo.variable}>
       <body className="font-arabic bg-brand-black text-white antialiased">
+        <SiteBanner />
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />

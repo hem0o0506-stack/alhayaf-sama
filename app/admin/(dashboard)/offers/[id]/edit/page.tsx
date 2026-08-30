@@ -12,7 +12,7 @@ export default async function EditOfferPage({
   const supabase = createClient();
   const { data: offer } = await supabase
     .from('offers')
-    .select('*')
+    .select('*, offer_images(*)')
     .eq('id', params.id)
     .maybeSingle();
 
@@ -22,7 +22,7 @@ export default async function EditOfferPage({
     <div>
       <h1 className="mb-8 text-2xl font-extrabold text-white">تعديل العرض</h1>
       <div className="card-base max-w-2xl p-6 md:p-8">
-        <OfferForm offer={offer} />
+        <OfferForm offer={offer as any} />
       </div>
     </div>
   );

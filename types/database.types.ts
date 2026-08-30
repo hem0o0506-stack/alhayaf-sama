@@ -42,6 +42,7 @@ export interface Offer {
   id: string;
   title: string;
   description: string | null;
+  price: number | null;
   image_url: string | null;
   video_url: string | null;
   external_url: string | null;
@@ -51,6 +52,19 @@ export interface Offer {
   sort_order: number;
   created_at: string;
   updated_at: string;
+}
+
+export interface OfferImage {
+  id: string;
+  offer_id: string;
+  image_url: string;
+  sort_order: number;
+  is_cover: boolean;
+  created_at: string;
+}
+
+export interface OfferWithImages extends Offer {
+  offer_images: OfferImage[];
 }
 
 export interface SocialLink {
@@ -100,6 +114,7 @@ export interface Database {
       properties: TableDef<Property>;
       property_images: TableDef<PropertyImage>;
       offers: TableDef<Offer>;
+      offer_images: TableDef<OfferImage>;
       social_links: TableDef<SocialLink>;
       site_settings: TableDef<SiteSetting>;
       content_blocks: TableDef<ContentBlock>;

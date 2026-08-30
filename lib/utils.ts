@@ -31,6 +31,39 @@ export function buildWhatsAppLink(phone: string, propertyTitle?: string) {
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 }
 
+interface OfferMessageInput {
+  title: string;
+  description?: string | null;
+  price?: number | null;
+}
+
+export function buildOfferWhatsAppLink(
+  phone: string,
+  offer: OfferMessageInput,
+  offerUrl?: string
+) {
+  const cleanPhone = phone.replace(/[^0-9]/g, '');
+  const lines = [
+    'السلام عليكم، أرغب بالاستفسار عن العرض التالي:',
+    `اسم العرض: ${offer.title}`,
+  ];
+  if (offer.price) {
+    lines.push(`السعر: ${formatPrice(offer.price)}`);
+  }
+  if (offer.description) {
+    const shortDesc =
+      offer.description.length > 200
+        ? offer.description.slice(0, 200) + '...'
+        : offer.description;
+    lines.push(`التفاصيل: ${shortDesc}`);
+  }
+  if (offerUrl) {
+    lines.push(`رابط العرض: ${offerUrl}`);
+  }
+  const message = lines.join('\n');
+  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+}
+
 export function slugify(text: string) {
   return text
     .trim()
