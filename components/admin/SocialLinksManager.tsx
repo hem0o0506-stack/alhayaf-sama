@@ -51,8 +51,8 @@ export default function SocialLinksManager({
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-extrabold text-white">إدارة روابط التواصل</h1>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-xl font-extrabold text-white md:text-2xl">إدارة روابط التواصل</h1>
         <Button
           onClick={() => {
             setEditing(null);
@@ -68,7 +68,7 @@ export default function SocialLinksManager({
         {links.map((link) => {
           const IconComp = (Icons as any)[link.icon_key] ?? Icons.Link2;
           return (
-            <div key={link.id} className="card-base flex items-center gap-4 p-4">
+            <div key={link.id} className="card-base flex flex-wrap items-center gap-3 p-4">
               <GripVertical size={16} className="text-white/30" />
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold">
                 <IconComp size={18} />

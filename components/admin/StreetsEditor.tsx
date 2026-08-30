@@ -41,8 +41,8 @@ export default function StreetsEditor({
       {streets.length > 0 && (
         <div className="mb-3 space-y-3">
           {streets.map((street, i) => (
-            <div key={i} className="flex items-end gap-3">
-              <div className="flex-1">
+            <div key={i} className="flex flex-wrap items-end gap-3">
+              <div className="min-w-[110px] flex-1">
                 <label className="mb-1 block text-xs text-white/60">
                   الشارع {i + 1} — الاتجاه
                 </label>
@@ -58,7 +58,7 @@ export default function StreetsEditor({
                   ))}
                 </select>
               </div>
-              <div className="flex-1">
+              <div className="min-w-[110px] flex-1">
                 <label className="mb-1 block text-xs text-white/60">العرض (متر)</label>
                 <input
                   type="number"

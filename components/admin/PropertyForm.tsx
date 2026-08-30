@@ -173,7 +173,7 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
 
       {/* 3. الموقع */}
       <FormSection title="3. الموقع">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
           <div>
             <label className={labelClass}>المدينة</label>
             <input name="city" defaultValue={property?.city ?? ''} className={inputClass} />
@@ -203,7 +203,7 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
 
       {/* 4. المساحات والأبعاد */}
       <FormSection title="4. المساحات والأبعاد">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
           <div>
             <label className={labelClass}>مساحة الأرض (م²)</label>
             <input name="land_area" type="number" step="0.01" defaultValue={property?.land_area ?? ''} className={inputClass} />
@@ -217,7 +217,7 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
             <input name="area_sqm" type="number" step="0.01" defaultValue={property?.area_sqm ?? ''} className={inputClass} />
           </div>
         </div>
-        <div className="grid gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           <div>
             <label className={labelClass}>الطول (م)</label>
             <input name="land_length" type="number" step="0.01" defaultValue={property?.land_length ?? ''} className={inputClass} />
@@ -243,7 +243,7 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
 
       {/* 5. تفاصيل المبنى */}
       <FormSection title="5. تفاصيل المبنى">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
           <div>
             <label className={labelClass}>عدد الغرف</label>
             <input name="rooms" type="number" defaultValue={property?.rooms ?? ''} className={inputClass} />

@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -13,6 +14,8 @@ import {
   BarChart3,
   Award,
   LogOut,
+  Menu,
+  X,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
@@ -32,6 +35,7 @@ export default function AdminSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const supabase = createClient();
+  const [open, setOpen] = useState(false);
 
   async function handleLogout() {
     await supabase.auth.signOut();
@@ -39,13 +43,13 @@ export default function AdminSidebar() {
     router.refresh();
   }
 
-  return (
-    <aside className="flex h-full w-64 shrink-0 flex-col border-l border-white/10 bg-brand-black-light p-4">
+  const navContent = (
+    <>
       <div className="mb-8 px-2 py-2 text-lg font-extrabold text-brand-gold">
         لوحة التحكم
       </div>
 
-      <nav className="flex-1 space-y-1">
+      <nav className="flex-1 space-y-1 overflow-y-auto">
         {LINKS.map((link) => {
           const Icon = link.icon;
           const active = pathname?.startsWith(link.href);
@@ -53,9 +57,10 @@ export default function AdminSidebar() {
             <Link
               key={link.href}
               href={link.href}
+              onClick={() => setOpen(false)}
               className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
                 active
-                  ? 'bg-brand-gold text-brand-black font-bold'
+                  ? 'bg-brand-gold font-bold text-brand-black'
                   : 'text-white/70 hover:bg-white/5 hover:text-white'
               }`}
             >
@@ -68,11 +73,52 @@ export default function AdminSidebar() {
 
       <button
         onClick={handleLogout}
-        className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-red-400 hover:bg-red-400/10"
+        className="mt-2 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-red-400 hover:bg-red-400/10"
       >
         <LogOut size={18} />
         تسجيل الخروج
       </button>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* شريط علوي للجوال فقط */}
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-brand-black-light px-4 py-3 md:hidden">
+        <span className="font-extrabold text-brand-gold">لوحة التحكم</span>
+        <button
+          onClick={() => setOpen(true)}
+          aria-label="فتح القائمة"
+          className="text-white"
+        >
+          <Menu size={24} />
+        </button>
+      </div>
+
+      {/* القائمة الجانبية على الشاشات الكبيرة */}
+      <aside className="hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-l border-white/10 bg-brand-black-light p-4 md:sticky md:top-0 md:flex">
+        {navContent}
+      </aside>
+
+      {/* قائمة منزلقة للجوال */}
+      {open && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div
+            className="absolute inset-0 bg-black/70"
+            onClick={() => setOpen(false)}
+          />
+          <aside className="absolute right-0 top-0 flex h-full w-72 max-w-[85vw] flex-col overflow-y-auto border-l border-white/10 bg-brand-black-light p-4">
+            <button
+              onClick={() => setOpen(false)}
+              aria-label="إغلاق القائمة"
+              className="mb-2 self-start text-white/70 hover:text-white"
+            >
+              <X size={24} />
+            </button>
+            {navContent}
+          </aside>
+        </div>
+      )}
+    </>
   );
 }

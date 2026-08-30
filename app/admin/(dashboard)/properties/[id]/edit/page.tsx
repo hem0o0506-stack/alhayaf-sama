@@ -20,8 +20,8 @@ export default async function EditPropertyPage({
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-extrabold text-white">تعديل العقار</h1>
-      <div className="card-base max-w-4xl p-6 md:p-8">
+      <h1 className="mb-6 text-xl font-extrabold text-white md:text-2xl">تعديل العقار</h1>
+      <div className="max-w-4xl">
         <PropertyForm property={property as any} />
       </div>
     </div>

@@ -20,8 +20,8 @@ export default async function EditOfferPage({
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-extrabold text-white">تعديل العرض</h1>
-      <div className="card-base max-w-2xl p-6 md:p-8">
+      <h1 className="mb-6 text-xl font-extrabold text-white md:text-2xl">تعديل العرض</h1>
+      <div className="card-base max-w-2xl p-4 md:p-8">
         <OfferForm offer={offer as any} />
       </div>
     </div>

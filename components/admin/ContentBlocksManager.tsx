@@ -46,8 +46,8 @@ export default function ContentBlocksManager({
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-extrabold text-white">إدارة المحتوى</h1>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-xl font-extrabold text-white md:text-2xl">إدارة المحتوى</h1>
         <Button
           onClick={() => {
             setEditing(null);
@@ -61,7 +61,7 @@ export default function ContentBlocksManager({
 
       <div className="space-y-3">
         {blocks.map((block) => (
-          <div key={block.id} className="card-base flex items-center gap-4 p-4">
+          <div key={block.id} className="card-base flex flex-wrap items-center gap-3 p-4">
             <div className="flex-1">
               <p className="text-xs text-brand-gold">
                 {PLACEMENTS.find((p) => p.value === block.placement)?.label}
