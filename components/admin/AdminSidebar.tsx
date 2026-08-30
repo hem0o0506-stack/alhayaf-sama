@@ -9,6 +9,7 @@ import {
   Link2,
   FileText,
   Settings,
+  Stethoscope,
   LogOut,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
@@ -20,6 +21,7 @@ const LINKS = [
   { href: '/admin/social-links', label: 'روابط التواصل', icon: Link2 },
   { href: '/admin/content', label: 'إدارة المحتوى', icon: FileText },
   { href: '/admin/settings', label: 'الإعدادات', icon: Settings },
+  { href: '/admin/diagnostics', label: 'تشخيص النظام', icon: Stethoscope },
 ];
 
 export default function AdminSidebar() {

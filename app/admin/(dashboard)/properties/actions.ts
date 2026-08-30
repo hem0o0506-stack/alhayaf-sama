@@ -38,16 +38,24 @@ export async function createProperty(formData: FormData) {
     const { error: uploadError } = await supabase.storage
       .from('properties')
       .upload(path, file);
-    if (!uploadError) {
-      const { data: urlData } = supabase.storage
-        .from('properties')
-        .getPublicUrl(path);
-      await supabase.from('property_images').insert({
-        property_id: property.id,
-        image_url: urlData.publicUrl,
-        sort_order: i,
-        is_cover: i === 0,
-      });
+    if (uploadError) {
+      return {
+        error: `فشل رفع الصورة "${file.name}": ${uploadError.message}`,
+      };
+    }
+    const { data: urlData } = supabase.storage
+      .from('properties')
+      .getPublicUrl(path);
+    const { error: dbError } = await supabase.from('property_images').insert({
+      property_id: property.id,
+      image_url: urlData.publicUrl,
+      sort_order: i,
+      is_cover: i === 0,
+    });
+    if (dbError) {
+      return {
+        error: `تم رفع الصورة لكن فشل حفظ رابطها: ${dbError.message}`,
+      };
     }
   }
 
@@ -87,16 +95,24 @@ export async function updateProperty(id: string, formData: FormData) {
     const { error: uploadError } = await supabase.storage
       .from('properties')
       .upload(path, file);
-    if (!uploadError) {
-      const { data: urlData } = supabase.storage
-        .from('properties')
-        .getPublicUrl(path);
-      await supabase.from('property_images').insert({
-        property_id: id,
-        image_url: urlData.publicUrl,
-        sort_order: existingCount + i,
-        is_cover: existingCount === 0 && i === 0,
-      });
+    if (uploadError) {
+      return {
+        error: `فشل رفع الصورة "${file.name}": ${uploadError.message}`,
+      };
+    }
+    const { data: urlData } = supabase.storage
+      .from('properties')
+      .getPublicUrl(path);
+    const { error: dbError } = await supabase.from('property_images').insert({
+      property_id: id,
+      image_url: urlData.publicUrl,
+      sort_order: existingCount + i,
+      is_cover: existingCount === 0 && i === 0,
+    });
+    if (dbError) {
+      return {
+        error: `تم رفع الصورة لكن فشل حفظ رابطها: ${dbError.message}`,
+      };
     }
   }
 

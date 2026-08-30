@@ -49,12 +49,11 @@ export default function PropertyForm({
           />
         </div>
         <div>
-          <label className={labelClass}>نوع العقار</label>
+          <label className={labelClass}>نوع العقار (اختياري)</label>
           <input
             name="property_type"
-            required
             placeholder="شقة، فيلا، أرض..."
-            defaultValue={property?.property_type}
+            defaultValue={property?.property_type ?? ''}
             className={inputClass}
           />
         </div>
@@ -79,18 +78,21 @@ export default function PropertyForm({
           >
             <option value="for_sale">للبيع</option>
             <option value="for_rent">للإيجار</option>
-            <option value="sold">مباع</option>
-            <option value="rented">مؤجر</option>
+            <option value="available">متاح</option>
+            <option value="reserved">محجوز ⏳</option>
+            <option value="rented">مؤجر ✓</option>
+            <option value="sold">مباع ✓</option>
+            <option value="unavailable">غير متاح</option>
           </select>
         </div>
 
         <div>
-          <label className={labelClass}>السعر (ريال)</label>
+          <label className={labelClass}>السعر (اتركه فارغاً = "السعر عند التواصل")</label>
           <input
             name="price"
             type="number"
-            required
-            defaultValue={property?.price}
+            defaultValue={property?.price ?? ''}
+            placeholder="اتركه فارغاً إن لم يكن هناك سعر معلن"
             className={inputClass}
           />
         </div>
@@ -105,20 +107,18 @@ export default function PropertyForm({
         </div>
 
         <div>
-          <label className={labelClass}>المدينة</label>
+          <label className={labelClass}>المدينة (اختياري)</label>
           <input
             name="city"
-            required
-            defaultValue={property?.city}
+            defaultValue={property?.city ?? ''}
             className={inputClass}
           />
         </div>
         <div>
-          <label className={labelClass}>الحي</label>
+          <label className={labelClass}>الحي (اختياري)</label>
           <input
             name="district"
-            required
-            defaultValue={property?.district}
+            defaultValue={property?.district ?? ''}
             className={inputClass}
           />
         </div>

@@ -59,14 +59,18 @@ export async function createOffer(formData: FormData) {
     const { error: uploadError } = await supabase.storage
       .from('offers')
       .upload(path, file);
-    if (!uploadError) {
-      const { data: urlData } = supabase.storage.from('offers').getPublicUrl(path);
-      await supabase.from('offer_images').insert({
-        offer_id: offer.id,
-        image_url: urlData.publicUrl,
-        sort_order: i,
-        is_cover: false,
-      });
+    if (uploadError) {
+      return { error: `فشل رفع صورة المعرض "${file.name}": ${uploadError.message}` };
+    }
+    const { data: urlData } = supabase.storage.from('offers').getPublicUrl(path);
+    const { error: dbError } = await supabase.from('offer_images').insert({
+      offer_id: offer.id,
+      image_url: urlData.publicUrl,
+      sort_order: i,
+      is_cover: false,
+    });
+    if (dbError) {
+      return { error: `تم رفع الصورة لكن فشل حفظ رابطها: ${dbError.message}` };
     }
   }
 
@@ -128,14 +132,18 @@ export async function updateOffer(id: string, formData: FormData) {
     const { error: uploadError } = await supabase.storage
       .from('offers')
       .upload(path, file);
-    if (!uploadError) {
-      const { data: urlData } = supabase.storage.from('offers').getPublicUrl(path);
-      await supabase.from('offer_images').insert({
-        offer_id: id,
-        image_url: urlData.publicUrl,
-        sort_order: existingGalleryCount + i,
-        is_cover: false,
-      });
+    if (uploadError) {
+      return { error: `فشل رفع صورة المعرض "${file.name}": ${uploadError.message}` };
+    }
+    const { data: urlData } = supabase.storage.from('offers').getPublicUrl(path);
+    const { error: dbError } = await supabase.from('offer_images').insert({
+      offer_id: id,
+      image_url: urlData.publicUrl,
+      sort_order: existingGalleryCount + i,
+      is_cover: false,
+    });
+    if (dbError) {
+      return { error: `تم رفع الصورة لكن فشل حفظ رابطها: ${dbError.message}` };
     }
   }
 

@@ -64,6 +64,32 @@ export function buildOfferWhatsAppLink(
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 }
 
+interface PropertyMessageInput {
+  title: string;
+  price?: number | null;
+  location?: string | null;
+}
+
+export function buildPropertyWhatsAppLink(
+  phone: string,
+  property: PropertyMessageInput,
+  propertyUrl?: string,
+  isUnavailable = false
+) {
+  const cleanPhone = phone.replace(/[^0-9]/g, '');
+  const lines = isUnavailable
+    ? ['السلام عليكم، رأيت هذا العقار وأرغب بالاستفسار عن عقارات مشابهة:']
+    : ['السلام عليكم، أرغب بالاستفسار عن العقار:'];
+
+  lines.push(`اسم العقار: ${property.title}`);
+  // لا تُضاف أي معلومة غير موجودة إلى الرسالة
+  if (property.price) lines.push(`السعر: ${formatPrice(property.price)}`);
+  if (property.location) lines.push(`الموقع: ${property.location}`);
+  if (propertyUrl) lines.push(`رابط العقار: ${propertyUrl}`);
+
+  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
 export function slugify(text: string) {
   return text
     .trim()
