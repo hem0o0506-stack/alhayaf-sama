@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { MapPin, BedDouble, Bath, Ruler, Star } from 'lucide-react';
-import { formatPrice } from '@/lib/utils';
+import { formatPriceDisplay } from '@/lib/utils';
 import StatusOverlay, {
   STATUS_CONFIG,
   statusShowsOverlay,
@@ -44,6 +44,8 @@ export default function PropertyCard({
   const locationText = [property.district, property.city]
     .filter(Boolean)
     .join('، ');
+
+  const { main: priceMain, bid: priceBid } = formatPriceDisplay(property);
 
   return (
     <motion.div
@@ -114,14 +116,11 @@ export default function PropertyCard({
             </div>
           )}
 
-          {property.price ? (
-            <p className="mt-3 text-lg font-extrabold text-brand-gold">
-              {formatPrice(property.price)}
-            </p>
-          ) : (
-            <p className="mt-3 text-sm font-bold text-brand-gold/80">
-              السعر عند التواصل
-            </p>
+          {priceMain && (
+            <p className="mt-3 text-lg font-extrabold text-brand-gold">{priceMain}</p>
+          )}
+          {priceBid && (
+            <p className="mt-1 text-xs font-semibold text-white/60">{priceBid}</p>
           )}
         </div>
       </Link>

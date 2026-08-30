@@ -90,6 +90,41 @@ export function buildPropertyWhatsAppLink(
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
+/**
+ * يبني نص السعر حسب النوع المختار من لوحة الأدمن.
+ * يُرجع null إذا لم يكن هناك سعر — وعندها لا يُعرض قسم السعر إطلاقاً.
+ */
+export function formatPriceDisplay(property: {
+  price_type?: string | null;
+  price?: number | null;
+  price_min?: number | null;
+  price_max?: number | null;
+  current_bid?: number | null;
+}): { main: string | null; bid: string | null } {
+  const type = property.price_type ?? 'fixed';
+  let main: string | null = null;
+
+  if (type === 'none') {
+    main = null;
+  } else if (type === 'on_request') {
+    main = 'السعر عند التواصل';
+  } else if (type === 'range' && property.price_min && property.price_max) {
+    main = `من ${formatPrice(property.price_min)} إلى ${formatPrice(property.price_max)}`;
+  } else if (type === 'min' && property.price_min) {
+    main = `الحد الأدنى: ${formatPrice(property.price_min)}`;
+  } else if (type === 'max' && property.price_max) {
+    main = `الحد الأعلى: ${formatPrice(property.price_max)}`;
+  } else if (property.price) {
+    main = formatPrice(property.price);
+  }
+
+  const bid = property.current_bid
+    ? `السوم الحالي: ${formatPrice(property.current_bid)}`
+    : null;
+
+  return { main, bid };
+}
+
 export function slugify(text: string) {
   return text
     .trim()

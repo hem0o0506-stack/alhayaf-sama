@@ -10,6 +10,8 @@ import {
   FileText,
   Settings,
   Stethoscope,
+  BarChart3,
+  Award,
   LogOut,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
@@ -20,6 +22,8 @@ const LINKS = [
   { href: '/admin/offers', label: 'العروض', icon: Tag },
   { href: '/admin/social-links', label: 'روابط التواصل', icon: Link2 },
   { href: '/admin/content', label: 'إدارة المحتوى', icon: FileText },
+  { href: '/admin/certifications', label: 'الاعتمادات', icon: Award },
+  { href: '/admin/analytics', label: 'الإحصائيات', icon: BarChart3 },
   { href: '/admin/settings', label: 'الإعدادات', icon: Settings },
   { href: '/admin/diagnostics', label: 'تشخيص النظام', icon: Stethoscope },
 ];

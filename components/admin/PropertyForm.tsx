@@ -4,17 +4,29 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import Button from '@/components/ui/Button';
 import ImageUploader from '@/components/admin/ImageUploader';
+import FormSection from '@/components/admin/FormSection';
+import StreetsEditor from '@/components/admin/StreetsEditor';
+import PropertyLinksEditor from '@/components/admin/PropertyLinksEditor';
 import { createProperty, updateProperty } from '@/app/admin/(dashboard)/properties/actions';
+import {
+  PROPERTY_TYPES,
+  PURPOSES,
+  PROPERTY_FEATURES,
+  FACADES,
+  PRICE_TYPES,
+  PROPERTY_STATUSES,
+} from '@/lib/constants';
 import type { PropertyWithImages } from '@/types/database.types';
 
-export default function PropertyForm({
-  property,
-}: {
-  property?: PropertyWithImages;
-}) {
+const inputClass =
+  'w-full rounded-lg border border-white/10 bg-brand-black-light px-4 py-2.5 text-sm outline-none focus:border-brand-gold';
+const labelClass = 'mb-1.5 block text-sm font-medium text-white/80';
+
+export default function PropertyForm({ property }: { property?: PropertyWithImages }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [priceType, setPriceType] = useState(property?.price_type ?? 'fixed');
 
   function handleSubmit(formData: FormData) {
     setError(null);
@@ -22,9 +34,9 @@ export default function PropertyForm({
       const result = property
         ? await updateProperty(property.id, formData)
         : await createProperty(formData);
-
       if (result?.error) {
         setError(result.error);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
       router.push('/admin/properties');
@@ -32,180 +44,374 @@ export default function PropertyForm({
     });
   }
 
-  const inputClass =
-    'w-full rounded-lg border border-white/10 bg-brand-black px-4 py-2.5 text-sm outline-none focus:border-brand-gold';
-  const labelClass = 'mb-1.5 block text-sm font-medium text-white/80';
-
   return (
-    <form action={handleSubmit} className="space-y-6">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <label className={labelClass}>اسم العقار</label>
-          <input
-            name="title"
-            required
-            defaultValue={property?.title}
-            className={inputClass}
-          />
+    <form action={handleSubmit} className="space-y-4">
+      {error && (
+        <div className="rounded-lg border border-red-400/40 bg-red-400/10 p-4 text-sm text-red-300">
+          {error}
         </div>
-        <div>
-          <label className={labelClass}>نوع العقار (اختياري)</label>
-          <input
-            name="property_type"
-            placeholder="شقة، فيلا، أرض..."
-            defaultValue={property?.property_type ?? ''}
-            className={inputClass}
-          />
-        </div>
+      )}
 
+      <p className="rounded-lg bg-brand-gold/10 p-3 text-xs text-brand-gold">
+        جميع الحقول اختيارية — أي حقل تتركه فارغاً لن يظهر للمستخدم إطلاقاً.
+      </p>
+
+      {/* 1. المعلومات الأساسية */}
+      <FormSection title="1. المعلومات الأساسية" defaultOpen>
         <div>
-          <label className={labelClass}>الغرض</label>
+          <label className={labelClass}>اسم أو عنوان العقار</label>
+          <input name="title" defaultValue={property?.title ?? ''} className={inputClass} />
+        </div>
+        <div>
+          <label className={labelClass}>وصف العقار</label>
+          <textarea
+            name="description"
+            rows={4}
+            defaultValue={property?.description ?? ''}
+            className={inputClass}
+          />
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div>
+            <label className={labelClass}>نوع العقار</label>
+            <select
+              name="property_type"
+              defaultValue={property?.property_type ?? ''}
+              className={inputClass}
+            >
+              <option value="">— اختر —</option>
+              {PROPERTY_TYPES.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className={labelClass}>الغرض</label>
+            <select
+              name="purpose_text"
+              defaultValue={property?.purpose_text ?? ''}
+              className={inputClass}
+            >
+              <option value="">— اختر —</option>
+              {PURPOSES.map((p) => (
+                <option key={p.value} value={p.label}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </FormSection>
+
+      {/* 2. السعر والسوم */}
+      <FormSection title="2. السعر والسوم">
+        <div>
+          <label className={labelClass}>طريقة عرض السعر</label>
           <select
-            name="purpose"
-            defaultValue={property?.purpose ?? 'sale'}
+            name="price_type"
+            value={priceType}
+            onChange={(e) => setPriceType(e.target.value as any)}
             className={inputClass}
           >
-            <option value="sale">للبيع</option>
-            <option value="rent">للإيجار</option>
+            {PRICE_TYPES.map((p) => (
+              <option key={p.value} value={p.value}>
+                {p.label}
+              </option>
+            ))}
           </select>
         </div>
+
+        {priceType === 'fixed' && (
+          <div>
+            <label className={labelClass}>السعر (ريال)</label>
+            <input
+              name="price"
+              type="number"
+              defaultValue={property?.price ?? ''}
+              className={inputClass}
+            />
+          </div>
+        )}
+
+        {(priceType === 'min' || priceType === 'range') && (
+          <div>
+            <label className={labelClass}>الحد الأدنى (ريال)</label>
+            <input
+              name="price_min"
+              type="number"
+              defaultValue={property?.price_min ?? ''}
+              className={inputClass}
+            />
+          </div>
+        )}
+
+        {(priceType === 'max' || priceType === 'range') && (
+          <div>
+            <label className={labelClass}>الحد الأعلى (ريال)</label>
+            <input
+              name="price_max"
+              type="number"
+              defaultValue={property?.price_max ?? ''}
+              className={inputClass}
+            />
+          </div>
+        )}
+
+        <div>
+          <label className={labelClass}>السوم الحالي (اختياري)</label>
+          <input
+            name="current_bid"
+            type="number"
+            defaultValue={property?.current_bid ?? ''}
+            placeholder="مثال: 600000"
+            className={inputClass}
+          />
+        </div>
+      </FormSection>
+
+      {/* 3. الموقع */}
+      <FormSection title="3. الموقع">
+        <div className="grid gap-4 md:grid-cols-3">
+          <div>
+            <label className={labelClass}>المدينة</label>
+            <input name="city" defaultValue={property?.city ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>المنطقة</label>
+            <input name="region" defaultValue={property?.region ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>الحي</label>
+            <input name="district" defaultValue={property?.district ?? ''} className={inputClass} />
+          </div>
+        </div>
+        <div>
+          <label className={labelClass}>الموقع التفصيلي</label>
+          <input
+            name="detailed_location"
+            defaultValue={property?.detailed_location ?? ''}
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label className={labelClass}>رابط Google Maps</label>
+          <input name="map_url" defaultValue={property?.map_url ?? ''} className={inputClass} />
+        </div>
+      </FormSection>
+
+      {/* 4. المساحات والأبعاد */}
+      <FormSection title="4. المساحات والأبعاد">
+        <div className="grid gap-4 md:grid-cols-3">
+          <div>
+            <label className={labelClass}>مساحة الأرض (م²)</label>
+            <input name="land_area" type="number" step="0.01" defaultValue={property?.land_area ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>مسطح البناء (م²)</label>
+            <input name="building_area" type="number" step="0.01" defaultValue={property?.building_area ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>مساحة العقار (م²)</label>
+            <input name="area_sqm" type="number" step="0.01" defaultValue={property?.area_sqm ?? ''} className={inputClass} />
+          </div>
+        </div>
+        <div className="grid gap-4 md:grid-cols-4">
+          <div>
+            <label className={labelClass}>الطول (م)</label>
+            <input name="land_length" type="number" step="0.01" defaultValue={property?.land_length ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>العرض (م)</label>
+            <input name="land_width" type="number" step="0.01" defaultValue={property?.land_width ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>العمق (م)</label>
+            <input name="land_depth" type="number" step="0.01" defaultValue={property?.land_depth ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>طول الواجهة (م)</label>
+            <input name="frontage_length" type="number" step="0.01" defaultValue={property?.frontage_length ?? ''} className={inputClass} />
+          </div>
+        </div>
+        <div>
+          <label className={labelClass}>أبعاد إضافية</label>
+          <input name="extra_dimensions" defaultValue={property?.extra_dimensions ?? ''} className={inputClass} />
+        </div>
+      </FormSection>
+
+      {/* 5. تفاصيل المبنى */}
+      <FormSection title="5. تفاصيل المبنى">
+        <div className="grid gap-4 md:grid-cols-3">
+          <div>
+            <label className={labelClass}>عدد الغرف</label>
+            <input name="rooms" type="number" defaultValue={property?.rooms ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>غرف النوم</label>
+            <input name="bedrooms" type="number" defaultValue={property?.bedrooms ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>الحمامات</label>
+            <input name="bathrooms" type="number" defaultValue={property?.bathrooms ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>الصالات</label>
+            <input name="living_rooms" type="number" defaultValue={property?.living_rooms ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>المجالس</label>
+            <input name="majlis_count" type="number" defaultValue={property?.majlis_count ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>المطابخ</label>
+            <input name="kitchens" type="number" defaultValue={property?.kitchens ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>مواقف السيارات</label>
+            <input name="parking_spots" type="number" defaultValue={property?.parking_spots ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>عدد الطوابق</label>
+            <input name="floors" type="number" defaultValue={property?.floors ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>عمر العقار (سنة)</label>
+            <input name="property_age" type="number" defaultValue={property?.property_age ?? ''} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>سنة البناء</label>
+            <input name="build_year" type="number" defaultValue={property?.build_year ?? ''} className={inputClass} />
+          </div>
+        </div>
+      </FormSection>
+
+      {/* 6. الشوارع والواجهات */}
+      <FormSection title="6. الشوارع والواجهات">
+        <div>
+          <label className={labelClass}>الشوارع المحيطة</label>
+          <StreetsEditor initialStreets={property?.streets ?? []} />
+        </div>
+        <div className="mt-4">
+          <label className={labelClass}>واجهات العقار (يمكن اختيار أكثر من واجهة)</label>
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+            {FACADES.map((facade) => (
+              <label key={facade} className="flex items-center gap-2 text-sm text-white/70">
+                <input
+                  type="checkbox"
+                  name="facades"
+                  value={facade}
+                  defaultChecked={property?.facades?.includes(facade)}
+                  className="h-4 w-4 accent-brand-gold"
+                />
+                {facade}
+              </label>
+            ))}
+          </div>
+        </div>
+      </FormSection>
+
+      {/* 7. المميزات والخدمات */}
+      <FormSection title="7. المميزات والخدمات">
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+          {PROPERTY_FEATURES.map((feature) => (
+            <label key={feature} className="flex items-center gap-2 text-sm text-white/70">
+              <input
+                type="checkbox"
+                name="features"
+                value={feature}
+                defaultChecked={property?.features?.includes(feature)}
+                className="h-4 w-4 accent-brand-gold"
+              />
+              {feature}
+            </label>
+          ))}
+        </div>
+      </FormSection>
+
+      {/* 8. الصور والفيديوهات */}
+      <FormSection title="8. الصور والفيديوهات" defaultOpen>
+        <ImageUploader name="images" existingImages={property?.property_images ?? []} />
+        <div className="mt-4">
+          <label className={labelClass}>رابط فيديو (YouTube أو مصدر خارجي)</label>
+          <input name="video_url" defaultValue={property?.video_url ?? ''} className={inputClass} />
+        </div>
+      </FormSection>
+
+      {/* 9. الروابط */}
+      <FormSection title="9. الروابط المخصصة">
+        <PropertyLinksEditor initialLinks={property?.property_links ?? []} />
+      </FormSection>
+
+      {/* 10. تاريخ العرض */}
+      <FormSection title="10. تاريخ العرض">
+        <div>
+          <label className={labelClass}>تاريخ نشر العرض</label>
+          <input
+            type="date"
+            name="published_at"
+            defaultValue={property?.published_at ? property.published_at.slice(0, 10) : ''}
+            className={inputClass}
+          />
+          <p className="mt-1 text-xs text-white/40">
+            اتركه فارغاً إن لم ترغب بإظهار تاريخ النشر للمستخدم.
+          </p>
+        </div>
+      </FormSection>
+
+      {/* 11. حالة العقار */}
+      <FormSection title="11. حالة العقار" defaultOpen>
         <div>
           <label className={labelClass}>الحالة</label>
-          <select
-            name="status"
-            defaultValue={property?.status ?? 'for_sale'}
-            className={inputClass}
-          >
-            <option value="for_sale">للبيع</option>
-            <option value="for_rent">للإيجار</option>
-            <option value="available">متاح</option>
-            <option value="reserved">محجوز ⏳</option>
-            <option value="rented">مؤجر ✓</option>
-            <option value="sold">مباع ✓</option>
-            <option value="unavailable">غير متاح</option>
+          <select name="status" defaultValue={property?.status ?? 'available'} className={inputClass}>
+            {PROPERTY_STATUSES.map((s) => (
+              <option key={s.value} value={s.value}>
+                {s.label}
+              </option>
+            ))}
           </select>
         </div>
+        <div className="flex flex-wrap gap-6 pt-2">
+          <label className="flex items-center gap-2 text-sm text-white/80">
+            <input
+              type="checkbox"
+              name="is_featured"
+              defaultChecked={property?.is_featured}
+              className="h-4 w-4 accent-brand-gold"
+            />
+            عرض مميز
+          </label>
+          <label className="flex items-center gap-2 text-sm text-white/80">
+            <input
+              type="checkbox"
+              name="is_published"
+              defaultChecked={property?.is_published ?? true}
+              className="h-4 w-4 accent-brand-gold"
+            />
+            منشور (ظاهر للزوار)
+          </label>
+        </div>
+      </FormSection>
 
+      {/* 12. معلومات إضافية */}
+      <FormSection title="12. معلومات إضافية">
         <div>
-          <label className={labelClass}>السعر (اتركه فارغاً = "السعر عند التواصل")</label>
-          <input
-            name="price"
-            type="number"
-            defaultValue={property?.price ?? ''}
-            placeholder="اتركه فارغاً إن لم يكن هناك سعر معلن"
+          <label className={labelClass}>ملاحظات / شروط / تفاصيل أخرى</label>
+          <textarea
+            name="additional_info"
+            rows={4}
+            defaultValue={property?.additional_info ?? ''}
             className={inputClass}
           />
         </div>
-        <div>
-          <label className={labelClass}>المساحة (م²)</label>
-          <input
-            name="area_sqm"
-            type="number"
-            defaultValue={property?.area_sqm ?? ''}
-            className={inputClass}
-          />
-        </div>
+      </FormSection>
 
-        <div>
-          <label className={labelClass}>المدينة (اختياري)</label>
-          <input
-            name="city"
-            defaultValue={property?.city ?? ''}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label className={labelClass}>الحي (اختياري)</label>
-          <input
-            name="district"
-            defaultValue={property?.district ?? ''}
-            className={inputClass}
-          />
-        </div>
-
-        <div>
-          <label className={labelClass}>عدد الغرف</label>
-          <input
-            name="bedrooms"
-            type="number"
-            defaultValue={property?.bedrooms ?? ''}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label className={labelClass}>عدد الحمامات</label>
-          <input
-            name="bathrooms"
-            type="number"
-            defaultValue={property?.bathrooms ?? ''}
-            className={inputClass}
-          />
-        </div>
-
-        <div>
-          <label className={labelClass}>رابط الفيديو (اختياري)</label>
-          <input
-            name="video_url"
-            defaultValue={property?.video_url ?? ''}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label className={labelClass}>رابط Google Maps (اختياري)</label>
-          <input
-            name="map_url"
-            defaultValue={property?.map_url ?? ''}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label className={labelClass}>رابط خارجي (اختياري)</label>
-          <input
-            name="external_url"
-            defaultValue={property?.external_url ?? ''}
-            className={inputClass}
-          />
-        </div>
+      <div className="sticky bottom-0 border-t border-white/10 bg-brand-black py-4">
+        <Button type="submit" loading={isPending} className="w-full md:w-auto">
+          {property ? 'حفظ التعديلات' : 'إضافة العقار'}
+        </Button>
       </div>
-
-      <div>
-        <label className={labelClass}>الوصف</label>
-        <textarea
-          name="description"
-          rows={5}
-          defaultValue={property?.description ?? ''}
-          className={inputClass}
-        />
-      </div>
-
-      <ImageUploader name="images" existingImages={property?.property_images ?? []} />
-
-      <div className="flex gap-6">
-        <label className="flex items-center gap-2 text-sm text-white/80">
-          <input
-            type="checkbox"
-            name="is_featured"
-            defaultChecked={property?.is_featured}
-            className="h-4 w-4 accent-brand-gold"
-          />
-          عقار مميز
-        </label>
-        <label className="flex items-center gap-2 text-sm text-white/80">
-          <input
-            type="checkbox"
-            name="is_published"
-            defaultChecked={property?.is_published ?? true}
-            className="h-4 w-4 accent-brand-gold"
-          />
-          منشور (ظاهر للزوار)
-        </label>
-      </div>
-
-      {error && <p className="text-sm text-red-400">{error}</p>}
-
-      <Button type="submit" loading={isPending}>
-        {property ? 'حفظ التعديلات' : 'إضافة العقار'}
-      </Button>
     </form>
   );
 }

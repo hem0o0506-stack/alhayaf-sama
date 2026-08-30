@@ -73,6 +73,57 @@ export default function SettingsForm({
         />
       </div>
 
+      <div className="border-t border-white/10 pt-5">
+        <h2 className="mb-4 font-bold text-brand-gold">معلومات المكتب</h2>
+      </div>
+
+      <div>
+        <label className={labelClass}>اسم المكتب</label>
+        <input
+          name="office_name"
+          defaultValue={settings.office_name ?? ''}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
+        <label className={labelClass}>وصف المكتب</label>
+        <textarea
+          name="office_description"
+          rows={3}
+          defaultValue={settings.office_description ?? ''}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
+        <label className={labelClass}>البريد الإلكتروني</label>
+        <input
+          name="office_email"
+          type="email"
+          defaultValue={settings.office_email ?? ''}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
+        <label className={labelClass}>الموقع الإلكتروني</label>
+        <input
+          name="office_website"
+          defaultValue={settings.office_website ?? ''}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
+        <label className={labelClass}>عنوان المكتب</label>
+        <input
+          name="office_address"
+          defaultValue={settings.office_address ?? ''}
+          className={inputClass}
+        />
+      </div>
+
       <div>
         <label className={labelClass}>شعار الموقع</label>
         <input type="file" name="logo" accept="image/*" className={inputClass} />
