@@ -1,0 +1,29 @@
+import { notFound } from 'next/navigation';
+import { createClient } from '@/lib/supabase/server';
+import OfferForm from '@/components/admin/OfferForm';
+
+export const dynamic = 'force-dynamic';
+
+export default async function EditOfferPage({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const supabase = createClient();
+  const { data: offer } = await supabase
+    .from('offers')
+    .select('*')
+    .eq('id', params.id)
+    .maybeSingle();
+
+  if (!offer) notFound();
+
+  return (
+    <div>
+      <h1 className="mb-8 text-2xl font-extrabold text-white">تعديل العرض</h1>
+      <div className="card-base max-w-2xl p-6 md:p-8">
+        <OfferForm offer={offer} />
+      </div>
+    </div>
+  );
+}
