@@ -15,28 +15,37 @@ export default async function Footer() {
   const { data: settingsRows } = await supabase
     .from('site_settings')
     .select('*')
-    .in('key', ['phone_number', 'site_name']);
+    .in('key', ['site_name', 'office_name', 'office_address']);
 
   const settings = Object.fromEntries(
-    (settingsRows ?? []).map((s) => [s.key, s.value])
+    (settingsRows ?? []).map((s) => [s.key, (s.value ?? '').trim()])
   );
+
+  const displayName =
+    settings.office_name || settings.site_name || 'الهياف سما للعقارات';
 
   return (
     <footer className="border-t border-white/10 bg-brand-black">
       <div className="mx-auto max-w-7xl px-5 py-12 md:px-10">
-        <div className="flex flex-col items-center gap-8 text-center">
+        <div className="flex flex-col items-center gap-6 text-center">
           <Logo size="sm" />
 
           <p className="max-w-md text-sm text-white/60">
-            {settings.site_name ?? 'الهياف سما للعقارات'} — شريكك الموثوق في
-            بيع وإيجار العقارات.
+            {displayName} — شريكك الموثوق في بيع وإيجار العقارات.
           </p>
 
+          {settings.office_address && (
+            <p className="flex items-center gap-1.5 text-xs text-white/40">
+              <Icons.MapPin size={13} />
+              {settings.office_address}
+            </p>
+          )}
+
+          {/* أيقونات التواصل فقط — بدون أرقام أو روابط ظاهرة */}
           {socialLinks && socialLinks.length > 0 && (
             <div className="flex flex-wrap justify-center gap-4">
               {socialLinks.map((link) => {
-                const IconComp =
-                  (Icons as any)[link.icon_key] ?? Icons.Link2;
+                const IconComp = (Icons as any)[link.icon_key] ?? Icons.Link2;
                 return (
                   <a
                     key={link.id}
@@ -45,6 +54,7 @@ export default async function Footer() {
                     rel="noopener noreferrer"
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-white/80 transition-all duration-300 hover:border-brand-gold hover:text-brand-gold hover:shadow-glow"
                     aria-label={link.label}
+                    title={link.label}
                   >
                     <IconComp size={18} />
                   </a>
@@ -66,8 +76,7 @@ export default async function Footer() {
           </div>
 
           <p className="text-xs text-white/30">
-            © {new Date().getFullYear()} جميع الحقوق محفوظة —{' '}
-            {settings.site_name ?? 'الهياف سما للعقارات'}
+            © {new Date().getFullYear()} جميع الحقوق محفوظة — {displayName}
           </p>
         </div>
       </div>

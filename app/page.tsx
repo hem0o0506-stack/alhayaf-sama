@@ -6,6 +6,7 @@ import OffersSection from '@/components/home/OffersSection';
 import ContactLinksSection from '@/components/home/ContactLinksSection';
 import SpecialPromoSection from '@/components/home/SpecialPromoSection';
 import CertificationsSection from '@/components/home/CertificationsSection';
+import OfficeInfoSection from '@/components/home/OfficeInfoSection';
 import PageViewTracker from '@/components/shared/PageViewTracker';
 
 // إعادة توليد الصفحة كل 60 ثانية لضمان ظهور آخر تعديلات لوحة الإدارة بسرعة
@@ -75,6 +76,7 @@ export default async function HomePage() {
       <FeaturedProperties properties={featuredProperties ?? []} />
       <SpecialPromoSection block={specialBlock ?? null} />
       <OffersSection offers={offers ?? []} />
+      <OfficeInfoSection />
       <CertificationsSection />
       <ContactLinksSection links={socialLinks ?? []} />
       <PageViewTracker path="/" />
