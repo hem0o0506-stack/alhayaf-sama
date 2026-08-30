@@ -24,16 +24,18 @@ export async function createOffer(formData: FormData) {
   if (imageFile && imageFile.size > 0) {
     const path = `${Date.now()}-${imageFile.name}`;
     const { error } = await supabase.storage.from('offers').upload(path, imageFile);
-    if (!error) {
-      image_url = supabase.storage.from('offers').getPublicUrl(path).data.publicUrl;
+    if (error) {
+      return { error: `فشل رفع الصورة الرئيسية: ${error.message}` };
     }
+    image_url = supabase.storage.from('offers').getPublicUrl(path).data.publicUrl;
   }
   if (videoFile && videoFile.size > 0) {
     const path = `${Date.now()}-${videoFile.name}`;
     const { error } = await supabase.storage.from('videos').upload(path, videoFile);
-    if (!error) {
-      video_url = supabase.storage.from('videos').getPublicUrl(path).data.publicUrl;
+    if (error) {
+      return { error: `فشل رفع الفيديو: ${error.message}` };
     }
+    video_url = supabase.storage.from('videos').getPublicUrl(path).data.publicUrl;
   }
 
   const { data: offer, error } = await supabase
@@ -95,9 +97,10 @@ export async function updateOffer(id: string, formData: FormData) {
     const { error: uploadError } = await supabase.storage
       .from('offers')
       .upload(path, imageFile);
-    if (!uploadError) {
-      updateData.image_url = supabase.storage.from('offers').getPublicUrl(path).data.publicUrl;
+    if (uploadError) {
+      return { error: `فشل رفع الصورة الرئيسية: ${uploadError.message}` };
     }
+    updateData.image_url = supabase.storage.from('offers').getPublicUrl(path).data.publicUrl;
   }
 
   const videoFile = formData.get('video') as File | null;
@@ -106,9 +109,10 @@ export async function updateOffer(id: string, formData: FormData) {
     const { error: uploadError } = await supabase.storage
       .from('videos')
       .upload(path, videoFile);
-    if (!uploadError) {
-      updateData.video_url = supabase.storage.from('videos').getPublicUrl(path).data.publicUrl;
+    if (uploadError) {
+      return { error: `فشل رفع الفيديو: ${uploadError.message}` };
     }
+    updateData.video_url = supabase.storage.from('videos').getPublicUrl(path).data.publicUrl;
   }
 
   const { error } = await supabase.from('offers').update(updateData).eq('id', id);
