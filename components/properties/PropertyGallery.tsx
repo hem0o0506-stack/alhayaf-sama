@@ -43,6 +43,8 @@ export default function PropertyGallery({
               src={sorted[activeIndex].image_url}
               alt="صورة العقار"
               fill
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              priority
               className="object-cover"
             />
           </button>
@@ -74,7 +76,7 @@ export default function PropertyGallery({
               i === activeIndex ? 'border-brand-gold' : 'border-transparent'
             }`}
           >
-            <Image src={img.image_url} alt="" fill className="object-cover" />
+            <Image src={img.image_url} alt="" fill sizes="96px" className="object-cover" />
           </button>
         ))}
         {videoUrl && (
