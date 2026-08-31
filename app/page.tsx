@@ -2,7 +2,6 @@ import { createClient } from '@/lib/supabase/server';
 import Hero from '@/components/home/Hero';
 import AboutSection from '@/components/home/AboutSection';
 import FeaturedProperties from '@/components/home/FeaturedProperties';
-import OffersSection from '@/components/home/OffersSection';
 import ContactLinksSection from '@/components/home/ContactLinksSection';
 import SpecialPromoSection from '@/components/home/SpecialPromoSection';
 import CertificationsSection from '@/components/home/CertificationsSection';
@@ -75,7 +74,6 @@ export default async function HomePage() {
       <AboutSection block={aboutBlock ?? null} />
       <FeaturedProperties properties={featuredProperties ?? []} />
       <SpecialPromoSection block={specialBlock ?? null} />
-      <OffersSection offers={offers ?? []} />
       <OfficeInfoSection />
       <CertificationsSection />
       <ContactLinksSection links={socialLinks ?? []} />

@@ -38,7 +38,7 @@ export default function OffersSection({ offers }: { offers: Offer[] }) {
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center bg-brand-black-light text-white/30">
+                  <div className="flex h-full items-center justify-center bg-surface-light text-white/30">
                     عرض خاص
                   </div>
                 )}

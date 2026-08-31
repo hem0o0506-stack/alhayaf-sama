@@ -20,6 +20,7 @@ export interface Property {
   title: string;
   slug: string;
   property_type: string | null;
+  category: string | null;
   purpose: PropertyPurpose | null;
   purpose_text: string | null;
   status: PropertyStatus;

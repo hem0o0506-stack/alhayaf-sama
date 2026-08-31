@@ -48,7 +48,7 @@ export default function CertificationsManager({
           <input
             name="title"
             placeholder="مثال: ترخيص الهيئة العامة للعقار"
-            className="w-full rounded-lg border border-white/10 bg-brand-black px-4 py-2.5 text-sm outline-none focus:border-brand-gold"
+            className="w-full rounded-lg border border-white/10 bg-surface px-4 py-2.5 text-sm outline-none focus:border-brand-gold"
           />
         </div>
 

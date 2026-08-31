@@ -17,7 +17,7 @@ export default function FormSection({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-white/10 bg-brand-black">
+    <div className="overflow-hidden rounded-xl border border-white/10 bg-surface">
       <button
         type="button"
         onClick={() => setOpen(!open)}

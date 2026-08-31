@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
+  darkMode: 'class',
   content: [
     './app/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
@@ -8,6 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // إعادة تعريف "الأبيض" الأساسي في Tailwind ليكون لون النص التكيّفي
+        // (--color-ink) بدل قيمة ثابتة — بهذا كل استخدام حالي لـ text-white /
+        // border-white/10 / bg-white/5 في المكوّنات يتكيّف تلقائياً مع الوضع
+        // الفاتح والداكن دون الحاجة لتعديل كل ملف على حدة.
+        white: 'rgb(var(--color-ink) / <alpha-value>)',
+        surface: {
+          DEFAULT: 'rgb(var(--color-surface) / <alpha-value>)',
+          light: 'rgb(var(--color-surface-light) / <alpha-value>)',
+        },
         brand: {
           black: '#0A0A0A',
           'black-light': '#141414',

@@ -12,15 +12,25 @@ function dateStr(daysAgo: number) {
 export default async function AnalyticsPage() {
   const supabase = createClient();
 
-  // نجلب زيارات آخر 90 يوماً ونحسب منها كل الإحصائيات
-  const { data: views } = await supabase
-    .from('page_views')
-    .select('visitor_hash, view_date, property_id')
-    .gte('view_date', dateStr(90));
+  const [{ data: views }, { data: events }, { data: topProperties }] = await Promise.all([
+    supabase
+      .from('page_views')
+      .select('visitor_hash, view_date, property_id')
+      .gte('view_date', dateStr(90)),
+    supabase
+      .from('interaction_events')
+      .select('event_type, event_date')
+      .gte('event_date', dateStr(90)),
+    supabase
+      .from('properties')
+      .select('id, title, view_count, status, created_at')
+      .order('view_count', { ascending: false })
+      .limit(10),
+  ]);
 
   const rows = views ?? [];
+  const eventRows = events ?? [];
 
-  // التمييز بين "الزوار" (بصمات فريدة) و"الزيارات" (كل السجلات)
   const byDate = new Map<string, { visitors: Set<string>; views: number }>();
   for (const row of rows) {
     const entry = byDate.get(row.view_date) ?? { visitors: new Set<string>(), views: 0 };
@@ -29,7 +39,6 @@ export default async function AnalyticsPage() {
     byDate.set(row.view_date, entry);
   }
 
-  // بناء سلسلة يومية متصلة (بما فيها الأيام بدون زيارات)
   const dailyStats: { date: string; visitors: number; views: number }[] = [];
   for (let i = 89; i >= 0; i--) {
     const date = dateStr(i);
@@ -47,9 +56,7 @@ export default async function AnalyticsPage() {
   const uniqueInRange = (fromDaysAgo: number) => {
     const from = dateStr(fromDaysAgo);
     const set = new Set<string>();
-    for (const row of rows) {
-      if (row.view_date >= from) set.add(row.visitor_hash);
-    }
+    for (const row of rows) if (row.view_date >= from) set.add(row.visitor_hash);
     return set.size;
   };
 
@@ -60,17 +67,24 @@ export default async function AnalyticsPage() {
     month: uniqueInRange(30),
   };
 
-  const { data: topProperties } = await supabase
-    .from('properties')
-    .select('id, title, view_count')
-    .order('view_count', { ascending: false })
-    .limit(10);
+  const countEvents = (type: string, fromDaysAgo: number) => {
+    const from = dateStr(fromDaysAgo);
+    return eventRows.filter((e) => e.event_type === type && e.event_date >= from).length;
+  };
+
+  const interactions = {
+    whatsapp: countEvents('whatsapp_click', 30),
+    call: countEvents('call_click', 30),
+    share: countEvents('share_click', 30),
+    copyLink: countEvents('copy_link_click', 30),
+  };
 
   return (
     <AnalyticsDashboard
       summary={summary}
       dailyStats={dailyStats}
       topProperties={(topProperties ?? []).filter((p) => p.view_count > 0)}
+      interactions={interactions}
     />
   );
 }

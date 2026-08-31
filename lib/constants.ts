@@ -1,3 +1,9 @@
+export const PROPERTY_CATEGORIES = [
+  { value: 'residential', label: '🏠 سكني' },
+  { value: 'commercial', label: '🏢 تجاري' },
+  { value: 'investment', label: '📈 استثماري' },
+];
+
 export const PROPERTY_TYPES = [
   'أرض',
   'فيلا',

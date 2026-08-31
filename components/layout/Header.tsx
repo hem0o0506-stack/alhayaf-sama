@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import Logo from './Logo';
+import ThemeToggle from '@/components/shared/ThemeToggle';
 
 const NAV_LINKS = [
   { href: '/', label: 'الرئيسية' },
   { href: '/properties', label: 'العقارات' },
-  { href: '/offers', label: 'العروض' },
+  { href: '/about', label: 'من نحن' },
   { href: '/contact', label: 'تواصل معنا' },
 ];
 
@@ -27,7 +28,7 @@ export default function Header() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-brand-black/90 backdrop-blur-md shadow-[0_2px_20px_rgba(0,0,0,0.5)]'
+          ? 'bg-surface/90 backdrop-blur-md shadow-[0_2px_20px_rgba(0,0,0,0.5)]'
           : 'bg-transparent'
       }`}
     >
@@ -47,18 +48,18 @@ export default function Header() {
               <span className="absolute -bottom-1 right-0 h-[1.5px] w-0 bg-brand-gold transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
-          <Link href="/properties" className="btn-gold text-sm">
-            استكشف العقارات
-          </Link>
         </nav>
 
-        <button
-          className="text-white md:hidden"
-          onClick={() => setOpen(!open)}
-          aria-label="فتح القائمة"
-        >
-          {open ? <X /> : <Menu />}
-        </button>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <button
+            className="text-white md:hidden"
+            onClick={() => setOpen(!open)}
+            aria-label="فتح القائمة"
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -68,7 +69,7 @@ export default function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="overflow-hidden bg-brand-black-light md:hidden"
+            className="overflow-hidden bg-surface-light md:hidden"
           >
             <div className="flex flex-col gap-4 px-5 py-6">
               {NAV_LINKS.map((link) => (

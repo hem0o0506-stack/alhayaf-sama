@@ -36,6 +36,7 @@ function buildPropertyData(formData: FormData) {
     title: txt(formData, 'title') ?? 'عقار بدون عنوان',
     description: txt(formData, 'description'),
     property_type: txt(formData, 'property_type'),
+    category: txt(formData, 'category') ?? 'residential',
     purpose_text: txt(formData, 'purpose_text'),
     status: (txt(formData, 'status') ?? 'available') as any,
 
@@ -50,6 +51,8 @@ function buildPropertyData(formData: FormData) {
     district: txt(formData, 'district'),
     detailed_location: txt(formData, 'detailed_location'),
     map_url: txt(formData, 'map_url'),
+    latitude: num(formData, 'latitude'),
+    longitude: num(formData, 'longitude'),
 
     land_area: num(formData, 'land_area'),
     building_area: num(formData, 'building_area'),

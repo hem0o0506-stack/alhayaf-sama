@@ -7,9 +7,12 @@ import ImageUploader from '@/components/admin/ImageUploader';
 import FormSection from '@/components/admin/FormSection';
 import StreetsEditor from '@/components/admin/StreetsEditor';
 import PropertyLinksEditor from '@/components/admin/PropertyLinksEditor';
+import CustomTagsEditor from '@/components/admin/CustomTagsEditor';
+import VideoUploader from '@/components/admin/VideoUploader';
 import { createProperty, updateProperty } from '@/app/admin/(dashboard)/properties/actions';
 import {
   PROPERTY_TYPES,
+  PROPERTY_CATEGORIES,
   PURPOSES,
   PROPERTY_FEATURES,
   FACADES,
@@ -19,7 +22,7 @@ import {
 import type { PropertyWithImages } from '@/types/database.types';
 
 const inputClass =
-  'w-full rounded-lg border border-white/10 bg-brand-black-light px-4 py-2.5 text-sm outline-none focus:border-brand-gold';
+  'w-full rounded-lg border border-white/10 bg-surface-light px-4 py-2.5 text-sm outline-none focus:border-brand-gold';
 const labelClass = 'mb-1.5 block text-sm font-medium text-white/80';
 
 export default function PropertyForm({ property }: { property?: PropertyWithImages }) {
@@ -83,6 +86,20 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
               {PROPERTY_TYPES.map((t) => (
                 <option key={t} value={t}>
                   {t}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className={labelClass}>تصنيف العقار</label>
+            <select
+              name="category"
+              defaultValue={property?.category ?? 'residential'}
+              className={inputClass}
+            >
+              {PROPERTY_CATEGORIES.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label}
                 </option>
               ))}
             </select>
@@ -196,9 +213,37 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
           />
         </div>
         <div>
-          <label className={labelClass}>رابط Google Maps</label>
+          <label className={labelClass}>رابط Google Maps (اختياري)</label>
           <input name="map_url" defaultValue={property?.map_url ?? ''} className={inputClass} />
         </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div>
+            <label className={labelClass}>خط العرض Latitude (لإظهار العقار على الخريطة)</label>
+            <input
+              name="latitude"
+              type="number"
+              step="0.0000001"
+              defaultValue={property?.latitude ?? ''}
+              placeholder="مثال: 27.5219"
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className={labelClass}>خط الطول Longitude</label>
+            <input
+              name="longitude"
+              type="number"
+              step="0.0000001"
+              defaultValue={property?.longitude ?? ''}
+              placeholder="مثال: 41.6907"
+              className={inputClass}
+            />
+          </div>
+        </div>
+        <p className="text-xs text-white/40">
+          يمكنك نسخ الإحداثيات من تطبيق خرائط جوجل بالضغط المطوّل على الموقع.
+          إن تُركت فارغة، لن يظهر العقار على خريطة الموقع فقط (يبقى منشوراً بشكل طبيعي).
+        </p>
       </FormSection>
 
       {/* 4. المساحات والأبعاد */}
@@ -314,28 +359,22 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
 
       {/* 7. المميزات والخدمات */}
       <FormSection title="7. المميزات والخدمات">
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
-          {PROPERTY_FEATURES.map((feature) => (
-            <label key={feature} className="flex items-center gap-2 text-sm text-white/70">
-              <input
-                type="checkbox"
-                name="features"
-                value={feature}
-                defaultChecked={property?.features?.includes(feature)}
-                className="h-4 w-4 accent-brand-gold"
-              />
-              {feature}
-            </label>
-          ))}
-        </div>
+        <p className="mb-1 text-xs text-white/40">
+          اختر من القائمة الجاهزة، أو أضف أي ميزة أو خدمة غير موجودة.
+        </p>
+        <CustomTagsEditor
+          fieldName="features"
+          presetOptions={PROPERTY_FEATURES}
+          initialSelected={property?.features ?? []}
+        />
       </FormSection>
 
       {/* 8. الصور والفيديوهات */}
       <FormSection title="8. الصور والفيديوهات" defaultOpen>
         <ImageUploader name="images" existingImages={property?.property_images ?? []} />
         <div className="mt-4">
-          <label className={labelClass}>رابط فيديو (YouTube أو مصدر خارجي)</label>
-          <input name="video_url" defaultValue={property?.video_url ?? ''} className={inputClass} />
+          <label className={labelClass}>فيديو العقار</label>
+          <VideoUploader fieldName="video_url" initialVideoUrl={property?.video_url} />
         </div>
       </FormSection>
 
@@ -407,7 +446,7 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
         </div>
       </FormSection>
 
-      <div className="sticky bottom-0 border-t border-white/10 bg-brand-black py-4">
+      <div className="sticky bottom-0 border-t border-white/10 bg-surface py-4">
         <Button type="submit" loading={isPending} className="w-full md:w-auto">
           {property ? 'حفظ التعديلات' : 'إضافة العقار'}
         </Button>

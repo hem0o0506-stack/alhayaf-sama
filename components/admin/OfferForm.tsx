@@ -28,7 +28,7 @@ export default function OfferForm({ offer }: { offer?: OfferWithImages }) {
   }
 
   const inputClass =
-    'w-full rounded-lg border border-white/10 bg-brand-black px-4 py-2.5 text-sm outline-none focus:border-brand-gold';
+    'w-full rounded-lg border border-white/10 bg-surface px-4 py-2.5 text-sm outline-none focus:border-brand-gold';
   const labelClass = 'mb-1.5 block text-sm font-medium text-white/80';
 
   return (

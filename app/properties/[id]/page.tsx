@@ -4,23 +4,23 @@ import type { Metadata } from 'next';
 import * as Icons from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import PropertyGallery from '@/components/properties/PropertyGallery';
+import SimilarProperties from '@/components/properties/SimilarProperties';
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import PageViewTracker from '@/components/shared/PageViewTracker';
+import ShareButton from '@/components/shared/ShareButton';
+import TrackedContactButtons from '@/components/properties/TrackedContactButtons';
 import { STATUS_CONFIG, statusShowsOverlay } from '@/components/properties/StatusOverlay';
 import { formatPriceDisplay, buildPropertyWhatsAppLink } from '@/lib/utils';
-import {
-  MapPin,
-  MessageCircle,
-  CheckCircle2,
-  Clock,
-  Ban,
-  Star,
-  Calendar,
-} from 'lucide-react';
+import { MapPin, CheckCircle2, Clock, Ban, Star, Calendar, Tag as TagIcon } from 'lucide-react';
 
 export const revalidate = 30;
 
 const STATUS_ICONS = { check: CheckCircle2, clock: Clock, ban: Ban };
+const CATEGORY_LABELS: Record<string, string> = {
+  residential: '🏠 سكني',
+  commercial: '🏢 تجاري',
+  investment: '📈 استثماري',
+};
 
 async function getProperty(id: string) {
   const supabase = createClient();
@@ -33,6 +33,13 @@ async function getProperty(id: string) {
   return data;
 }
 
+function isNew(publishedAt: string | null, createdAt: string) {
+  const ref = publishedAt ?? createdAt;
+  if (!ref) return false;
+  const days = (Date.now() - new Date(ref).getTime()) / (1000 * 60 * 60 * 24);
+  return days <= 14;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -40,13 +47,33 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const property = await getProperty(params.id);
   if (!property) return { title: 'عقار غير موجود' };
+
+  const { main: priceText } = formatPriceDisplay(property);
+  const description =
+    property.description?.slice(0, 150) ??
+    [property.property_type, property.district, property.city].filter(Boolean).join(' - ');
+  const cover =
+    property.property_images?.find((i: any) => i.is_cover) ?? property.property_images?.[0];
+  const title = `${property.title}${priceText ? ` — ${priceText}` : ''} | الهياف سما للعقارات`;
+
   return {
-    title: `${property.title} — الهياف سما للعقارات`,
-    description: property.description?.slice(0, 150) ?? undefined,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      images: cover ? [{ url: cover.image_url, width: 1200, height: 630 }] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: cover ? [cover.image_url] : undefined,
+    },
   };
 }
 
-/** صف معلومة — يُعرض فقط إذا كانت القيمة موجودة فعلاً */
 function InfoRow({ label, value }: { label: string; value: any }) {
   if (value === null || value === undefined || value === '' || value === 0) return null;
   return (
@@ -71,16 +98,23 @@ export default async function PropertyDetailPage({
     .select('*')
     .eq('key', 'whatsapp_number')
     .maybeSingle();
+  const { data: phoneRow } = await supabase
+    .from('site_settings')
+    .select('*')
+    .eq('key', 'phone_number')
+    .maybeSingle();
   const whatsappNumber = settingsRow?.value ?? '';
+  const phoneNumber = phoneRow?.value ?? '';
 
   const headersList = headers();
   const host = headersList.get('host');
   const protocol = host?.includes('localhost') ? 'http' : 'https';
-  const propertyUrl = host ? `${protocol}://${host}/properties/${property.id}` : undefined;
+  const propertyUrl = host ? `${protocol}://${host}/properties/${property.id}` : '';
 
   const isUnavailable = statusShowsOverlay(property.status);
   const statusConfig = STATUS_CONFIG[property.status];
   const StatusIcon = statusConfig ? STATUS_ICONS[statusConfig.icon] : null;
+  const newBadge = isNew(property.published_at, property.created_at);
 
   const locationText = [property.district, property.city, property.region]
     .filter(Boolean)
@@ -89,26 +123,14 @@ export default async function PropertyDetailPage({
   const { main: priceMain, bid: priceBid } = formatPriceDisplay(property);
 
   const hasAreas =
-    property.land_area ||
-    property.building_area ||
-    property.area_sqm ||
-    property.land_length ||
-    property.land_width ||
-    property.land_depth ||
-    property.frontage_length ||
-    property.extra_dimensions;
+    property.land_area || property.building_area || property.area_sqm ||
+    property.land_length || property.land_width || property.land_depth ||
+    property.frontage_length || property.extra_dimensions;
 
   const hasBuilding =
-    property.rooms ||
-    property.bedrooms ||
-    property.bathrooms ||
-    property.living_rooms ||
-    property.majlis_count ||
-    property.kitchens ||
-    property.parking_spots ||
-    property.floors ||
-    property.property_age ||
-    property.build_year;
+    property.rooms || property.bedrooms || property.bathrooms || property.living_rooms ||
+    property.majlis_count || property.kitchens || property.parking_spots ||
+    property.floors || property.property_age || property.build_year;
 
   const streets = (property.streets ?? []) as { direction: string; width: number | null }[];
   const validStreets = streets.filter((s) => s?.direction);
@@ -116,47 +138,72 @@ export default async function PropertyDetailPage({
   const facades = (property.facades ?? []).filter(Boolean);
   const links = property.property_links ?? [];
 
+  const whatsappLink = whatsappNumber
+    ? buildPropertyWhatsAppLink(
+        whatsappNumber,
+        { title: property.title, price: property.price, location: locationText },
+        propertyUrl,
+        isUnavailable
+      )
+    : null;
+
   return (
     <div className="section-padding mx-auto max-w-6xl">
       <PageViewTracker path={`/properties/${property.id}`} propertyId={property.id} />
 
       <div className="grid gap-10 lg:grid-cols-5">
         <AnimatedSection className="lg:col-span-3">
-          <PropertyGallery
-            images={property.property_images ?? []}
-            videoUrl={property.video_url}
-          />
+          <PropertyGallery images={property.property_images ?? []} videoUrl={property.video_url} />
         </AnimatedSection>
 
         <AnimatedSection direction="left" className="lg:col-span-2">
-          {isUnavailable && statusConfig && StatusIcon ? (
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            {/* الغرض والحالة منفصلان بوضوح كما هو مطلوب */}
+            {property.purpose_text && (
+              <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white/80">
+                الغرض: {property.purpose_text}
+              </span>
+            )}
+            {statusConfig && !isUnavailable && (
+              <span className="rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-brand-black">
+                الحالة: {statusConfig.label}
+              </span>
+            )}
+            {property.is_featured && (
+              <span className="flex items-center gap-1 rounded-full bg-brand-gold/20 px-3 py-1 text-xs font-bold text-brand-gold">
+                <Star size={12} fill="currentColor" /> مميز
+              </span>
+            )}
+            {newBadge && (
+              <span className="rounded-full bg-blue-500 px-3 py-1 text-xs font-bold text-white">
+                🆕 جديد
+              </span>
+            )}
+          </div>
+
+          {isUnavailable && statusConfig && StatusIcon && (
             <div className="mb-4 flex items-center justify-center gap-2 rounded-xl border border-brand-gold/50 bg-brand-gold/10 px-4 py-3 text-lg font-extrabold text-brand-gold">
               <StatusIcon size={22} />
-              {statusConfig.label}
+              الحالة: {statusConfig.label}
             </div>
-          ) : (
-            statusConfig && (
-              <span className="inline-block rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-brand-black">
-                {statusConfig.label}
-              </span>
-            )
           )}
 
-          {property.is_featured && (
-            <span className="mr-2 inline-flex items-center gap-1 rounded-full bg-brand-gold/20 px-3 py-1 text-xs font-bold text-brand-gold">
-              <Star size={12} fill="currentColor" />
-              عرض مميز
-            </span>
-          )}
+          <div className="flex items-start justify-between gap-3">
+            <h1 className="text-2xl font-extrabold md:text-3xl">{property.title}</h1>
+            <ShareButton
+              title={property.title}
+              price={priceMain}
+              url={propertyUrl}
+              propertyId={property.id}
+            />
+          </div>
 
-          <h1 className="mt-3 text-2xl font-extrabold md:text-3xl">{property.title}</h1>
-
-          {property.property_type && (
-            <p className="mt-1 text-sm text-brand-gold/80">
-              {property.property_type}
-              {property.purpose_text ? ` — ${property.purpose_text}` : ''}
-            </p>
-          )}
+          <div className="mt-1 flex items-center gap-2 text-sm text-brand-gold/80">
+            {property.category && CATEGORY_LABELS[property.category] && (
+              <span>{CATEGORY_LABELS[property.category]}</span>
+            )}
+            {property.property_type && <span>· {property.property_type}</span>}
+          </div>
 
           {locationText && (
             <p className="mt-2 flex items-center gap-1 text-white/60">
@@ -175,30 +222,18 @@ export default async function PropertyDetailPage({
           {property.published_at && (
             <p className="mt-3 flex items-center gap-1 text-xs text-white/40">
               <Calendar size={13} />
-              تاريخ النشر:{' '}
-              {new Date(property.published_at).toLocaleDateString('ar-SA')}
+              تاريخ النشر: {new Date(property.published_at).toLocaleDateString('ar-SA')}
             </p>
           )}
 
-          <div className="mt-6 flex flex-col gap-3">
-            {whatsappNumber && (
-              <a
-                href={buildPropertyWhatsAppLink(
-                  whatsappNumber,
-                  { title: property.title, price: property.price, location: locationText },
-                  propertyUrl,
-                  isUnavailable
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-gold"
-              >
-                <MessageCircle size={18} />
-                {isUnavailable ? 'استفسر عن عقارات مشابهة' : 'تواصل معنا للاستفسار'}
-              </a>
-            )}
+          <TrackedContactButtons
+            propertyId={property.id}
+            whatsappLink={whatsappLink}
+            phoneNumber={phoneNumber}
+            isUnavailable={isUnavailable}
+          />
 
-            {/* الروابط المخصصة — أيقونة + اسم فقط، بدون عناوين URL */}
+          <div className="mt-3 flex flex-col gap-3">
             {links.map((link: any) => {
               const IconComp = (Icons as any)[link.icon_key] ?? Icons.Link2;
               return (
@@ -216,12 +251,7 @@ export default async function PropertyDetailPage({
             })}
 
             {property.map_url && (
-              <a
-                href={property.map_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline"
-              >
+              <a href={property.map_url} target="_blank" rel="noopener noreferrer" className="btn-outline">
                 <Icons.MapPin size={18} />
                 موقع العقار على الخريطة
               </a>
@@ -230,7 +260,6 @@ export default async function PropertyDetailPage({
         </AnimatedSection>
       </div>
 
-      {/* الأقسام التفصيلية — كل قسم يظهر فقط إذا كان فيه بيانات */}
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {hasAreas && (
           <AnimatedSection className="card-base p-6">
@@ -295,10 +324,7 @@ export default async function PropertyDetailPage({
             <h2 className="mb-3 font-bold text-brand-gold">المميزات والخدمات</h2>
             <div className="flex flex-wrap gap-2">
               {features.map((f: string) => (
-                <span
-                  key={f}
-                  className="flex items-center gap-1 rounded-full bg-brand-gold/10 px-3 py-1 text-sm text-brand-gold"
-                >
+                <span key={f} className="flex items-center gap-1 rounded-full bg-brand-gold/10 px-3 py-1 text-sm text-brand-gold">
                   <CheckCircle2 size={13} />
                   {f}
                 </span>
@@ -317,12 +343,12 @@ export default async function PropertyDetailPage({
         {property.additional_info && (
           <AnimatedSection className="card-base p-6 md:col-span-2">
             <h2 className="mb-3 font-bold text-brand-gold">معلومات إضافية</h2>
-            <p className="whitespace-pre-line leading-8 text-white/70">
-              {property.additional_info}
-            </p>
+            <p className="whitespace-pre-line leading-8 text-white/70">{property.additional_info}</p>
           </AnimatedSection>
         )}
       </div>
+
+      <SimilarProperties current={property} />
     </div>
   );
 }

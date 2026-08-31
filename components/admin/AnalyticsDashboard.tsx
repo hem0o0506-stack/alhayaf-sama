@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Users, Eye, TrendingUp, Calendar } from 'lucide-react';
+import { Users, Eye, TrendingUp, Calendar, MessageCircle, Phone, Share2, Link2 } from 'lucide-react';
 
 interface DailyStat {
   date: string;
@@ -19,10 +19,12 @@ export default function AnalyticsDashboard({
   summary,
   dailyStats,
   topProperties,
+  interactions,
 }: {
   summary: { today: number; yesterday: number; week: number; month: number };
   dailyStats: DailyStat[];
   topProperties: TopProperty[];
+  interactions?: { whatsapp: number; call: number; share: number; copyLink: number };
 }) {
   const [range, setRange] = useState<'7' | '30' | '90'>('30');
 
@@ -94,7 +96,7 @@ export default function AnalyticsDashboard({
                   className="w-full rounded-t bg-brand-gold/70 transition-all hover:bg-brand-gold"
                   style={{ height: `${(day.visitors / maxVisitors) * 100}%`, minHeight: '2px' }}
                 />
-                <span className="pointer-events-none absolute -top-9 hidden whitespace-nowrap rounded bg-brand-black px-2 py-1 text-[10px] text-white shadow-lg group-hover:block">
+                <span className="pointer-events-none absolute -top-9 hidden whitespace-nowrap rounded bg-surface px-2 py-1 text-[10px] text-white shadow-lg group-hover:block">
                   {new Date(day.date).toLocaleDateString('ar-SA')}: {day.visitors} زائر
                 </span>
               </div>
@@ -106,6 +108,38 @@ export default function AnalyticsDashboard({
           </p>
         )}
       </div>
+
+      {/* التفاعلات: واتساب / اتصال / مشاركة / نسخ رابط */}
+      {interactions && (
+        <div className="mb-8">
+          <h2 className="mb-3 text-sm font-bold text-white/50">
+            التفاعلات (آخر 30 يوم)
+          </h2>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {[
+              { label: 'نقرات واتساب', value: interactions.whatsapp, icon: MessageCircle },
+              { label: 'نقرات الاتصال', value: interactions.call, icon: Phone },
+              { label: 'عمليات المشاركة', value: interactions.share, icon: Share2 },
+              { label: 'نسخ الرابط', value: interactions.copyLink, icon: Link2 },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.label} className="card-base flex items-center gap-3 p-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold">
+                    <Icon size={16} />
+                  </span>
+                  <div>
+                    <p className="text-lg font-extrabold text-white">
+                      {item.value.toLocaleString('ar-SA')}
+                    </p>
+                    <p className="text-xs text-white/50">{item.label}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* أكثر العقارات مشاهدة */}
       <div className="card-base p-6">

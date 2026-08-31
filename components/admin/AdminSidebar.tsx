@@ -22,7 +22,6 @@ import { createClient } from '@/lib/supabase/client';
 const LINKS = [
   { href: '/admin/dashboard', label: 'نظرة عامة', icon: LayoutDashboard },
   { href: '/admin/properties', label: 'العقارات', icon: Building2 },
-  { href: '/admin/offers', label: 'العروض', icon: Tag },
   { href: '/admin/social-links', label: 'روابط التواصل', icon: Link2 },
   { href: '/admin/content', label: 'إدارة المحتوى', icon: FileText },
   { href: '/admin/certifications', label: 'الاعتمادات', icon: Award },
@@ -84,7 +83,7 @@ export default function AdminSidebar() {
   return (
     <>
       {/* شريط علوي للجوال فقط */}
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-brand-black-light px-4 py-3 md:hidden">
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-surface-light px-4 py-3 md:hidden">
         <span className="font-extrabold text-brand-gold">لوحة التحكم</span>
         <button
           onClick={() => setOpen(true)}
@@ -96,7 +95,7 @@ export default function AdminSidebar() {
       </div>
 
       {/* القائمة الجانبية على الشاشات الكبيرة */}
-      <aside className="hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-l border-white/10 bg-brand-black-light p-4 md:sticky md:top-0 md:flex">
+      <aside className="hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-l border-white/10 bg-surface-light p-4 md:sticky md:top-0 md:flex">
         {navContent}
       </aside>
 
@@ -107,7 +106,7 @@ export default function AdminSidebar() {
             className="absolute inset-0 bg-black/70"
             onClick={() => setOpen(false)}
           />
-          <aside className="absolute right-0 top-0 flex h-full w-72 max-w-[85vw] flex-col overflow-y-auto border-l border-white/10 bg-brand-black-light p-4">
+          <aside className="absolute right-0 top-0 flex h-full w-72 max-w-[85vw] flex-col overflow-y-auto border-l border-white/10 bg-surface-light p-4">
             <button
               onClick={() => setOpen(false)}
               aria-label="إغلاق القائمة"

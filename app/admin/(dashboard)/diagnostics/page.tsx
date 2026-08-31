@@ -90,7 +90,7 @@ export default async function DiagnosticsPage() {
               )}
               <h2 className="font-bold text-white">{check.label}</h2>
             </div>
-            <pre className="mt-3 whitespace-pre-wrap break-words rounded-lg bg-brand-black p-3 text-xs text-white/70">
+            <pre className="mt-3 whitespace-pre-wrap break-words rounded-lg bg-surface p-3 text-xs text-white/70">
               {check.detail}
             </pre>
           </div>

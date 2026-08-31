@@ -62,7 +62,7 @@ export default function AdminLoginPage() {
               placeholder="البريد الإلكتروني"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-brand-black py-3 pr-10 pl-4 text-sm outline-none focus:border-brand-gold"
+              className="w-full rounded-lg border border-white/10 bg-surface py-3 pr-10 pl-4 text-sm outline-none focus:border-brand-gold"
             />
           </div>
 
@@ -77,7 +77,7 @@ export default function AdminLoginPage() {
               placeholder="كلمة المرور"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-brand-black py-3 pr-10 pl-4 text-sm outline-none focus:border-brand-gold"
+              className="w-full rounded-lg border border-white/10 bg-surface py-3 pr-10 pl-4 text-sm outline-none focus:border-brand-gold"
             />
           </div>
 

@@ -2,13 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  نظام الوضع الفاتح/الداكن:
+  - القيم الافتراضية في :root هي وضع الليل الحالي (الهوية الأساسية للموقع).
+  - .light تكتب فوقها بقيم فاتحة مريحة (Off-white بدل الأبيض الصارخ).
+  - اللون الذهبي (--color-gold) ثابت في الوضعين لأنه هوية الشعار.
+  - "surface/surface-light" = خلفيات الصفحة والبطاقات (تتغير مع الوضع).
+  - Tailwind "white" أُعيد تعريفه ليعني "لون النص/الحدود الأساسي" (--ink) بدل
+    اللون الأبيض الثابت، لذلك كل استخدامات text-white / border-white/10 /
+    bg-white/5 الموجودة أصلاً في المكوّنات تتكيّف تلقائياً بدون أي تعديل إضافي.
+*/
+:root {
+  --color-surface: 10 10 10;       /* brand-black */
+  --color-surface-light: 20 20 20; /* brand-black-light */
+  --color-ink: 255 255 255;        /* نص أساسي (أبيض في الوضع الداكن) */
+}
+
+html.light {
+  --color-surface: 250 249 246;      /* أبيض مائل للرمادي الفاتح (Off-white) */
+  --color-surface-light: 255 255 255;
+  --color-ink: 23 23 23;             /* نص داكن يقرأ بوضوح على الخلفية الفاتحة */
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #0a0a0a;
-  color: #ffffff;
+  background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-ink));
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 ::selection {
@@ -21,7 +44,7 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: rgb(var(--color-surface));
 }
 ::-webkit-scrollbar-thumb {
   background: #c9a400;
@@ -39,7 +62,7 @@ body {
     @apply px-5 py-16 md:px-10 md:py-24;
   }
   .card-base {
-    @apply rounded-2xl border border-white/10 bg-brand-black-light transition-all duration-300;
+    @apply rounded-2xl border border-white/10 bg-surface-light transition-all duration-300;
   }
   .gold-text-gradient {
     @apply bg-gradient-to-l from-brand-gold via-yellow-300 to-brand-gold-dark bg-clip-text text-transparent;

@@ -151,7 +151,7 @@ export default function SocialLinksManager({
                   required
                   defaultValue={editing?.label}
                   placeholder="مثال: واتساب"
-                  className="w-full rounded-lg border border-white/10 bg-brand-black px-4 py-2.5 text-sm outline-none focus:border-brand-gold"
+                  className="w-full rounded-lg border border-white/10 bg-surface px-4 py-2.5 text-sm outline-none focus:border-brand-gold"
                 />
               </div>
 
@@ -162,7 +162,7 @@ export default function SocialLinksManager({
                 <select
                   name="icon_key"
                   defaultValue={editing?.icon_key ?? 'Link2'}
-                  className="w-full rounded-lg border border-white/10 bg-brand-black px-4 py-2.5 text-sm outline-none focus:border-brand-gold"
+                  className="w-full rounded-lg border border-white/10 bg-surface px-4 py-2.5 text-sm outline-none focus:border-brand-gold"
                 >
                   {ICON_OPTIONS.map((icon) => (
                     <option key={icon} value={icon}>
@@ -182,7 +182,7 @@ export default function SocialLinksManager({
                   type="url"
                   defaultValue={editing?.url}
                   placeholder="https://..."
-                  className="w-full rounded-lg border border-white/10 bg-brand-black px-4 py-2.5 text-sm outline-none focus:border-brand-gold"
+                  className="w-full rounded-lg border border-white/10 bg-surface px-4 py-2.5 text-sm outline-none focus:border-brand-gold"
                 />
               </div>
 

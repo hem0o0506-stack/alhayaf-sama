@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { Search, SlidersHorizontal } from 'lucide-react';
+import { PROPERTY_CATEGORIES } from '@/lib/constants';
 
 export default function PropertyFilters() {
   const router = useRouter();
@@ -32,14 +33,14 @@ export default function PropertyFilters() {
             placeholder="ابحث عن مدينة أو حي..."
             defaultValue={searchParams.get('q') ?? ''}
             onChange={(e) => updateParam('q', e.target.value)}
-            className="w-full rounded-full border border-white/10 bg-brand-black py-2.5 pr-10 pl-4 text-sm text-white outline-none focus:border-brand-gold"
+            className="w-full rounded-full border border-white/10 bg-surface py-2.5 pr-10 pl-4 text-sm text-white outline-none focus:border-brand-gold"
           />
         </div>
 
         <select
           defaultValue={searchParams.get('purpose') ?? ''}
           onChange={(e) => updateParam('purpose', e.target.value)}
-          className="rounded-full border border-white/10 bg-brand-black px-4 py-2.5 text-sm outline-none focus:border-brand-gold"
+          className="rounded-full border border-white/10 bg-surface px-4 py-2.5 text-sm outline-none focus:border-brand-gold"
         >
           <option value="">للبيع أو الإيجار</option>
           <option value="sale">للبيع</option>
@@ -56,41 +57,53 @@ export default function PropertyFilters() {
       </div>
 
       {showAdvanced && (
-        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
+        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-6">
+          <select
+            defaultValue={searchParams.get('category') ?? ''}
+            onChange={(e) => updateParam('category', e.target.value)}
+            className="rounded-lg border border-white/10 bg-surface px-3 py-2 text-sm outline-none focus:border-brand-gold"
+          >
+            <option value="">كل التصنيفات</option>
+            {PROPERTY_CATEGORIES.map((c) => (
+              <option key={c.value} value={c.value}>
+                {c.label}
+              </option>
+            ))}
+          </select>
           <input
             type="text"
             placeholder="نوع العقار"
             defaultValue={searchParams.get('type') ?? ''}
             onChange={(e) => updateParam('type', e.target.value)}
-            className="rounded-lg border border-white/10 bg-brand-black px-3 py-2 text-sm outline-none focus:border-brand-gold"
+            className="rounded-lg border border-white/10 bg-surface px-3 py-2 text-sm outline-none focus:border-brand-gold"
           />
           <input
             type="number"
             placeholder="أقل سعر"
             defaultValue={searchParams.get('min_price') ?? ''}
             onChange={(e) => updateParam('min_price', e.target.value)}
-            className="rounded-lg border border-white/10 bg-brand-black px-3 py-2 text-sm outline-none focus:border-brand-gold"
+            className="rounded-lg border border-white/10 bg-surface px-3 py-2 text-sm outline-none focus:border-brand-gold"
           />
           <input
             type="number"
             placeholder="أعلى سعر"
             defaultValue={searchParams.get('max_price') ?? ''}
             onChange={(e) => updateParam('max_price', e.target.value)}
-            className="rounded-lg border border-white/10 bg-brand-black px-3 py-2 text-sm outline-none focus:border-brand-gold"
+            className="rounded-lg border border-white/10 bg-surface px-3 py-2 text-sm outline-none focus:border-brand-gold"
           />
           <input
             type="number"
             placeholder="المساحة (م²)"
             defaultValue={searchParams.get('area') ?? ''}
             onChange={(e) => updateParam('area', e.target.value)}
-            className="rounded-lg border border-white/10 bg-brand-black px-3 py-2 text-sm outline-none focus:border-brand-gold"
+            className="rounded-lg border border-white/10 bg-surface px-3 py-2 text-sm outline-none focus:border-brand-gold"
           />
           <input
             type="text"
             placeholder="الحي"
             defaultValue={searchParams.get('district') ?? ''}
             onChange={(e) => updateParam('district', e.target.value)}
-            className="rounded-lg border border-white/10 bg-brand-black px-3 py-2 text-sm outline-none focus:border-brand-gold"
+            className="rounded-lg border border-white/10 bg-surface px-3 py-2 text-sm outline-none focus:border-brand-gold"
           />
         </div>
       )}

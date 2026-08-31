@@ -3,12 +3,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { MapPin, BedDouble, Bath, Ruler, Star } from 'lucide-react';
+import { MapPin, BedDouble, Bath, Ruler, Star, Sparkles } from 'lucide-react';
 import { formatPriceDisplay } from '@/lib/utils';
 import StatusOverlay, {
   STATUS_CONFIG,
   statusShowsOverlay,
 } from '@/components/properties/StatusOverlay';
+import ShareButton from '@/components/shared/ShareButton';
 import type { PropertyWithImages } from '@/types/database.types';
 
 const badgeColors: Record<string, string> = {
@@ -16,6 +17,19 @@ const badgeColors: Record<string, string> = {
   for_rent: 'bg-blue-400 text-brand-black',
   available: 'bg-brand-gold text-brand-black',
 };
+
+const CATEGORY_LABELS: Record<string, string> = {
+  residential: 'سكني',
+  commercial: 'تجاري',
+  investment: 'استثماري',
+};
+
+function isNew(publishedAt: string | null, createdAt: string) {
+  const ref = publishedAt ?? createdAt;
+  if (!ref) return false;
+  const days = (Date.now() - new Date(ref).getTime()) / (1000 * 60 * 60 * 24);
+  return days <= 14;
+}
 
 export default function PropertyCard({
   property,
@@ -28,24 +42,20 @@ export default function PropertyCard({
 
   const hasOverlay = statusShowsOverlay(property.status);
   const statusLabelText = STATUS_CONFIG[property.status]?.label;
+  const newBadge = isNew(property.published_at, property.created_at);
 
-  // بناء قائمة التفاصيل — الحقول الفارغة أو صفر لا تُدرج إطلاقاً
   const details: { icon: typeof Ruler; text: string }[] = [];
-  if (property.area_sqm) {
-    details.push({ icon: Ruler, text: `${property.area_sqm} م²` });
-  }
-  if (property.bedrooms) {
-    details.push({ icon: BedDouble, text: `${property.bedrooms} غرف` });
-  }
-  if (property.bathrooms) {
-    details.push({ icon: Bath, text: `${property.bathrooms} حمام` });
-  }
+  if (property.area_sqm) details.push({ icon: Ruler, text: `${property.area_sqm} م²` });
+  if (property.bedrooms) details.push({ icon: BedDouble, text: `${property.bedrooms} غرف` });
+  if (property.bathrooms) details.push({ icon: Bath, text: `${property.bathrooms} حمام` });
 
-  const locationText = [property.district, property.city]
-    .filter(Boolean)
-    .join('، ');
-
+  const locationText = [property.district, property.city].filter(Boolean).join('، ');
   const { main: priceMain, bid: priceBid } = formatPriceDisplay(property);
+
+  const propertyUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/properties/${property.id}`
+      : `/properties/${property.id}`;
 
   return (
     <motion.div
@@ -53,8 +63,8 @@ export default function PropertyCard({
       transition={{ duration: 0.3 }}
       className="card-base group overflow-hidden hover:border-brand-gold/40 hover:shadow-glow"
     >
-      <Link href={`/properties/${property.id}`}>
-        <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-[4/3] overflow-hidden">
+        <Link href={`/properties/${property.id}`}>
           {cover ? (
             <Image
               src={cover.image_url}
@@ -66,35 +76,62 @@ export default function PropertyCard({
               }`}
             />
           ) : (
-            <div className="flex h-full items-center justify-center bg-brand-black-light text-white/30">
+            <div className="flex h-full items-center justify-center bg-surface-light text-white/30">
               لا توجد صورة
             </div>
           )}
+        </Link>
 
-          <StatusOverlay status={property.status} size="md" />
+        <StatusOverlay status={property.status} size="md" />
 
-          {!hasOverlay && statusLabelText && (
-            <span
-              className={`absolute top-3 right-3 z-20 rounded-full px-3 py-1 text-xs font-bold ${
-                badgeColors[property.status] ?? 'bg-white/20 text-white'
-              }`}
-            >
-              {statusLabelText}
-            </span>
-          )}
+        {!hasOverlay && statusLabelText && (
+          <span
+            className={`absolute top-3 right-3 z-20 rounded-full px-3 py-1 text-xs font-bold ${
+              badgeColors[property.status] ?? 'bg-white/20 text-white'
+            }`}
+          >
+            {statusLabelText}
+          </span>
+        )}
 
+        <div className="absolute top-3 left-3 z-20 flex flex-col gap-1.5">
           {property.is_featured && (
-            <span className="absolute top-3 left-3 z-20 flex items-center gap-1 rounded-full bg-brand-gold px-2.5 py-1 text-xs font-bold text-brand-black">
+            <span className="flex items-center gap-1 rounded-full bg-brand-gold px-2.5 py-1 text-xs font-bold text-brand-black">
               <Star size={12} fill="currentColor" />
               مميز
             </span>
           )}
+          {newBadge && (
+            <span className="flex items-center gap-1 rounded-full bg-blue-500 px-2.5 py-1 text-xs font-bold text-white">
+              <Sparkles size={12} />
+              جديد
+            </span>
+          )}
         </div>
 
+        <div className="absolute bottom-3 left-3 z-20">
+          <ShareButton
+            title={property.title}
+            price={priceMain}
+            url={propertyUrl}
+            propertyId={property.id}
+          />
+        </div>
+      </div>
+
+      <Link href={`/properties/${property.id}`}>
         <div className="p-4">
-          <h3 className="truncate font-bold text-white group-hover:text-brand-gold">
-            {property.title}
-          </h3>
+          <div className="mb-1 flex items-center gap-2">
+            <h3 className="truncate font-bold text-white group-hover:text-brand-gold">
+              {property.title}
+            </h3>
+          </div>
+
+          {property.category && CATEGORY_LABELS[property.category] && (
+            <span className="mb-1 inline-block text-[11px] font-semibold text-brand-gold/70">
+              {CATEGORY_LABELS[property.category]}
+            </span>
+          )}
 
           {locationText && (
             <p className="mt-1 flex items-center gap-1 text-sm text-white/50">
@@ -119,9 +156,7 @@ export default function PropertyCard({
           {priceMain && (
             <p className="mt-3 text-lg font-extrabold text-brand-gold">{priceMain}</p>
           )}
-          {priceBid && (
-            <p className="mt-1 text-xs font-semibold text-white/60">{priceBid}</p>
-          )}
+          {priceBid && <p className="mt-1 text-xs font-semibold text-white/60">{priceBid}</p>}
         </div>
       </Link>
     </motion.div>

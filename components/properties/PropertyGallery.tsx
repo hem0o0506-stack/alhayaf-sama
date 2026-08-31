@@ -28,7 +28,7 @@ export default function PropertyGallery({
 
   if (sorted.length === 0 && !videoUrl) {
     return (
-      <div className="flex aspect-video items-center justify-center rounded-2xl bg-brand-black-light text-white/30">
+      <div className="flex aspect-video items-center justify-center rounded-2xl bg-surface-light text-white/30">
         لا توجد صور لهذا العقار
       </div>
     );
@@ -82,7 +82,7 @@ export default function PropertyGallery({
         {videoUrl && (
           <button
             onClick={() => setShowVideo(true)}
-            className="flex h-16 w-24 shrink-0 items-center justify-center rounded-lg bg-brand-black-light text-brand-gold"
+            className="flex h-16 w-24 shrink-0 items-center justify-center rounded-lg bg-surface-light text-brand-gold"
           >
             <PlayCircle size={24} />
           </button>

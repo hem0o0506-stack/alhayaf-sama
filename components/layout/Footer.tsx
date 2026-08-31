@@ -25,7 +25,7 @@ export default async function Footer() {
     settings.office_name || settings.site_name || 'الهياف سما للعقارات';
 
   return (
-    <footer className="border-t border-white/10 bg-brand-black">
+    <footer className="border-t border-white/10 bg-surface">
       <div className="mx-auto max-w-7xl px-5 py-12 md:px-10">
         <div className="flex flex-col items-center gap-6 text-center">
           <Logo size="sm" />
@@ -66,9 +66,6 @@ export default async function Footer() {
           <div className="flex gap-6 text-sm text-white/50">
             <Link href="/properties" className="hover:text-brand-gold">
               العقارات
-            </Link>
-            <Link href="/offers" className="hover:text-brand-gold">
-              العروض
             </Link>
             <Link href="/contact" className="hover:text-brand-gold">
               تواصل معنا
