@@ -18,6 +18,8 @@ const config: Config = {
           DEFAULT: 'rgb(var(--color-surface) / <alpha-value>)',
           light: 'rgb(var(--color-surface-light) / <alpha-value>)',
         },
+        'gold-accent': 'rgb(var(--color-gold-text) / <alpha-value>)',
+        'gold-mid': 'rgb(var(--color-gold-mid) / <alpha-value>)',
         brand: {
           black: '#0A0A0A',
           'black-light': '#141414',

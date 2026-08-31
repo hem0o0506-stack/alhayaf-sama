@@ -28,7 +28,7 @@ export default function ContactLinksSection({
                 rel="noopener noreferrer"
                 className="card-base flex flex-col items-center gap-3 p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/50 hover:shadow-glow"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-gold/10 text-gold-accent">
                   <IconComp size={22} />
                 </span>
                 <span className="text-sm font-semibold text-white/90">

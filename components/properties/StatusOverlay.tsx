@@ -42,7 +42,7 @@ export default function StatusOverlay({
       {/* طبقة ضبابية خفيفة أنيقة — لا تخفي الصورة تماماً */}
       <div className="absolute inset-0 bg-surface/45 backdrop-blur-[3px]" />
       <span
-        className={`relative flex items-center rounded-full border border-brand-gold/50 bg-surface/85 font-extrabold text-brand-gold shadow-glow ${sizes[size]}`}
+        className={`relative flex items-center rounded-full border border-brand-gold/50 bg-surface/85 font-extrabold text-gold-accent shadow-glow ${sizes[size]}`}
       >
         <Icon size={iconSizes[size]} />
         {config.label}

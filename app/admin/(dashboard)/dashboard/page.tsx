@@ -86,7 +86,7 @@ export default async function AdminDashboardPage() {
           const Icon = stat.icon;
           return (
             <div key={stat.label} className="card-base p-4 text-center">
-              <Icon className="mx-auto mb-2 text-brand-gold" size={20} />
+              <Icon className="mx-auto mb-2 text-gold-accent" size={20} />
               <p className="text-xl font-extrabold text-white">{stat.value}</p>
               <p className="mt-0.5 text-xs text-white/50">{stat.label}</p>
             </div>
@@ -100,7 +100,7 @@ export default async function AdminDashboardPage() {
           const Icon = stat.icon;
           return (
             <div key={stat.label} className="card-base flex items-center gap-4 p-5">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-gold/10 text-gold-accent">
                 <Icon size={20} />
               </span>
               <div>
@@ -114,14 +114,14 @@ export default async function AdminDashboardPage() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <div className="card-base p-6">
-          <h2 className="mb-4 font-bold text-brand-gold">أحدث العقارات المضافة</h2>
+          <h2 className="mb-4 font-bold text-gold-accent">أحدث العقارات المضافة</h2>
           {recent && recent.length > 0 ? (
             <div className="space-y-2">
               {recent.map((p) => (
                 <Link
                   key={p.id}
                   href={`/admin/properties/${p.id}/edit`}
-                  className="block truncate rounded-lg px-3 py-2 text-sm text-white/80 hover:bg-white/5 hover:text-brand-gold"
+                  className="block truncate rounded-lg px-3 py-2 text-sm text-white/80 hover:bg-white/5 hover:text-gold-accent"
                 >
                   {p.title}
                 </Link>
@@ -133,7 +133,7 @@ export default async function AdminDashboardPage() {
         </div>
 
         <div className="card-base p-6">
-          <h2 className="mb-4 font-bold text-brand-gold">أكثر العقارات مشاهدة</h2>
+          <h2 className="mb-4 font-bold text-gold-accent">أكثر العقارات مشاهدة</h2>
           {topViewed && topViewed.filter((p) => p.view_count > 0).length > 0 ? (
             <div className="space-y-2">
               {topViewed
@@ -141,7 +141,7 @@ export default async function AdminDashboardPage() {
                 .map((p) => (
                   <div key={p.id} className="flex items-center gap-2 px-3 py-2 text-sm">
                     <span className="flex-1 truncate text-white/80">{p.title}</span>
-                    <span className="shrink-0 font-bold text-brand-gold">
+                    <span className="shrink-0 font-bold text-gold-accent">
                       {p.view_count}
                     </span>
                   </div>

@@ -55,7 +55,7 @@ export default function ImageUploader({
 
       <input type="hidden" name="existing_images_count" value={existing.length} />
 
-      <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-white/15 p-6 text-white/50 hover:border-brand-gold hover:text-brand-gold">
+      <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-white/15 p-6 text-white/50 hover:border-brand-gold hover:text-gold-accent">
         <UploadCloud size={28} />
         <span className="text-sm">اضغط لرفع صور جديدة (يمكن اختيار أكثر من صورة)</span>
         <input

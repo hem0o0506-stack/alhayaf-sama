@@ -19,7 +19,7 @@ export default function FeaturedProperties({
           </h2>
           <p className="mt-2 text-white/60">أفضل ما لدينا حالياً</p>
         </div>
-        <Link href="/properties" className="hidden text-sm text-brand-gold hover:underline md:block">
+        <Link href="/properties" className="hidden text-sm text-gold-accent hover:underline md:block">
           عرض الكل ←
         </Link>
       </AnimatedSection>

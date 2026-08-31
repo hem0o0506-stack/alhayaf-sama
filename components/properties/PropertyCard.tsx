@@ -122,13 +122,13 @@ export default function PropertyCard({
       <Link href={`/properties/${property.id}`}>
         <div className="p-4">
           <div className="mb-1 flex items-center gap-2">
-            <h3 className="truncate font-bold text-white group-hover:text-brand-gold">
+            <h3 className="truncate font-bold text-white group-hover:text-gold-accent">
               {property.title}
             </h3>
           </div>
 
           {property.category && CATEGORY_LABELS[property.category] && (
-            <span className="mb-1 inline-block text-[11px] font-semibold text-brand-gold/70">
+            <span className="mb-1 inline-block text-[11px] font-semibold text-gold-accent/70">
               {CATEGORY_LABELS[property.category]}
             </span>
           )}
@@ -154,7 +154,7 @@ export default function PropertyCard({
           )}
 
           {priceMain && (
-            <p className="mt-3 text-lg font-extrabold text-brand-gold">{priceMain}</p>
+            <p className="mt-3 text-lg font-extrabold text-gold-accent">{priceMain}</p>
           )}
           {priceBid && <p className="mt-1 text-xs font-semibold text-white/60">{priceBid}</p>}
         </div>

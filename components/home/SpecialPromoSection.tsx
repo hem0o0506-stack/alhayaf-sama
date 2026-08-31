@@ -21,7 +21,7 @@ export default function SpecialPromoSection({ block }: { block: ContentBlock | n
           )}
           <div>
             {block.title && (
-              <h3 className="text-xl font-extrabold text-brand-gold">{block.title}</h3>
+              <h3 className="text-xl font-extrabold text-gold-accent">{block.title}</h3>
             )}
             {block.body && (
               <p className="mt-2 whitespace-pre-line text-white/70">{block.body}</p>

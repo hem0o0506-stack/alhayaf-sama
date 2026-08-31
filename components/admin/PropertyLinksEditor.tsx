@@ -92,7 +92,7 @@ export default function PropertyLinksEditor({
       <button
         type="button"
         onClick={addLink}
-        className="flex items-center gap-2 rounded-lg border border-dashed border-white/20 px-4 py-2 text-sm text-white/60 hover:border-brand-gold hover:text-brand-gold"
+        className="flex items-center gap-2 rounded-lg border border-dashed border-white/20 px-4 py-2 text-sm text-white/60 hover:border-brand-gold hover:text-gold-accent"
       >
         <Plus size={16} />
         إضافة رابط

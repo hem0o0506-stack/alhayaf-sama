@@ -130,7 +130,7 @@ export default function LocationPicker({
                 onClick={() => selectResult(r)}
                 className="flex w-full items-start gap-2 border-b border-white/5 p-3 text-right text-xs text-white/80 last:border-0 hover:bg-white/5"
               >
-                <MapPin size={14} className="mt-0.5 shrink-0 text-brand-gold" />
+                <MapPin size={14} className="mt-0.5 shrink-0 text-gold-accent" />
                 {r.name}
               </button>
             ))}

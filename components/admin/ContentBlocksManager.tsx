@@ -63,7 +63,7 @@ export default function ContentBlocksManager({
         {blocks.map((block) => (
           <div key={block.id} className="card-base flex flex-wrap items-center gap-3 p-4">
             <div className="flex-1">
-              <p className="text-xs text-brand-gold">
+              <p className="text-xs text-gold-accent">
                 {PLACEMENTS.find((p) => p.value === block.placement)?.label}
               </p>
               <p className="font-bold text-white">{block.title}</p>
@@ -74,7 +74,7 @@ export default function ContentBlocksManager({
                 setEditing(block);
                 setShowForm(true);
               }}
-              className="text-sm text-brand-gold hover:underline"
+              className="text-sm text-gold-accent hover:underline"
             >
               تعديل
             </button>

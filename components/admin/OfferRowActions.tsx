@@ -31,7 +31,7 @@ export default function OfferRowActions({ offer }: { offer: Offer }) {
           } right-0.5`}
         />
       </button>
-      <Link href={`/admin/offers/${offer.id}/edit`} className="text-white/60 hover:text-brand-gold">
+      <Link href={`/admin/offers/${offer.id}/edit`} className="text-white/60 hover:text-gold-accent">
         <Pencil size={16} />
       </Link>
       <button

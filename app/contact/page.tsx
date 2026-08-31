@@ -40,7 +40,7 @@ export default async function ContactPage() {
                     rel="noopener noreferrer"
                     className="card-base flex items-center gap-4 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/50 hover:shadow-glow"
                   >
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-gold-accent">
                       <IconComp size={26} />
                     </span>
                     <span className="min-w-0 flex-1 font-bold text-white">

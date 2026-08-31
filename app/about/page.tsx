@@ -46,7 +46,7 @@ export default async function AboutPage() {
             )}
             <AnimatedSection direction="left" delay={0.15}>
               {aboutBlock.title && (
-                <h2 className="text-xl font-bold text-brand-gold">{aboutBlock.title}</h2>
+                <h2 className="text-xl font-bold text-gold-accent">{aboutBlock.title}</h2>
               )}
               {aboutBlock.body && (
                 <p className="mt-4 whitespace-pre-line leading-8 text-white/70">

@@ -49,7 +49,7 @@ export default function AnalyticsDashboard({
           return (
             <div key={card.label} className="card-base p-5">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-gold-accent">
                   <Icon size={18} />
                 </span>
                 <div>
@@ -67,7 +67,7 @@ export default function AnalyticsDashboard({
       {/* الرسم البياني */}
       <div className="card-base mb-8 p-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-bold text-brand-gold">عدد الزوار يومياً</h2>
+          <h2 className="font-bold text-gold-accent">عدد الزوار يومياً</h2>
           <div className="flex gap-2">
             {(['7', '30', '90'] as const).map((r) => (
               <button
@@ -125,7 +125,7 @@ export default function AnalyticsDashboard({
               const Icon = item.icon;
               return (
                 <div key={item.label} className="card-base flex items-center gap-3 p-4">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-gold-accent">
                     <Icon size={16} />
                   </span>
                   <div>
@@ -143,16 +143,16 @@ export default function AnalyticsDashboard({
 
       {/* أكثر العقارات مشاهدة */}
       <div className="card-base p-6">
-        <h2 className="mb-4 font-bold text-brand-gold">أكثر العقارات مشاهدة</h2>
+        <h2 className="mb-4 font-bold text-gold-accent">أكثر العقارات مشاهدة</h2>
         {topProperties.length > 0 ? (
           <div className="space-y-3">
             {topProperties.map((prop, i) => (
               <div key={prop.id} className="flex items-center gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-xs font-bold text-brand-gold">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-xs font-bold text-gold-accent">
                   {i + 1}
                 </span>
                 <span className="flex-1 truncate text-sm text-white/80">{prop.title}</span>
-                <span className="shrink-0 text-sm font-bold text-brand-gold">
+                <span className="shrink-0 text-sm font-bold text-gold-accent">
                   {prop.view_count.toLocaleString('ar-SA')} مشاهدة
                 </span>
               </div>

@@ -82,7 +82,7 @@ export default function PropertyGallery({
         {videoUrl && (
           <button
             onClick={() => setShowVideo(true)}
-            className="flex h-16 w-24 shrink-0 items-center justify-center rounded-lg bg-surface-light text-brand-gold"
+            className="flex h-16 w-24 shrink-0 items-center justify-center rounded-lg bg-surface-light text-gold-accent"
           >
             <PlayCircle size={24} />
           </button>

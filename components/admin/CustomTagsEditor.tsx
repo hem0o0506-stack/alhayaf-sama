@@ -49,7 +49,7 @@ export default function CustomTagsEditor({
           {customTags.map((tag) => (
             <span
               key={tag}
-              className="flex items-center gap-1.5 rounded-full bg-brand-gold/10 px-3 py-1 text-sm text-brand-gold"
+              className="flex items-center gap-1.5 rounded-full bg-brand-gold/10 px-3 py-1 text-sm text-gold-accent"
             >
               {/* كل ميزة مخصصة تُرسل كحقل مخفٍ بنفس اسم الحقل حتى تُحفظ مع الخيارات الجاهزة */}
               <input type="hidden" name={fieldName} value={tag} />
@@ -57,7 +57,7 @@ export default function CustomTagsEditor({
               <button
                 type="button"
                 onClick={() => removeTag(tag)}
-                className="text-brand-gold/60 hover:text-red-400"
+                className="text-gold-accent/60 hover:text-red-400"
               >
                 <X size={13} />
               </button>
@@ -82,7 +82,7 @@ export default function CustomTagsEditor({
         <button
           type="button"
           onClick={addTag}
-          className="flex items-center gap-1 rounded-lg border border-dashed border-white/20 px-3 py-2 text-sm text-white/60 hover:border-brand-gold hover:text-brand-gold"
+          className="flex items-center gap-1 rounded-lg border border-dashed border-white/20 px-3 py-2 text-sm text-white/60 hover:border-brand-gold hover:text-gold-accent"
         >
           <Plus size={16} />
           إضافة

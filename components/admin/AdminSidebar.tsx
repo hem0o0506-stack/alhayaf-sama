@@ -44,7 +44,7 @@ export default function AdminSidebar() {
 
   const navContent = (
     <>
-      <div className="mb-8 px-2 py-2 text-lg font-extrabold text-brand-gold">
+      <div className="mb-8 px-2 py-2 text-lg font-extrabold text-gold-accent">
         لوحة التحكم
       </div>
 
@@ -84,7 +84,7 @@ export default function AdminSidebar() {
     <>
       {/* شريط علوي للجوال فقط */}
       <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/10 bg-surface-light px-4 py-3 md:hidden">
-        <span className="font-extrabold text-brand-gold">لوحة التحكم</span>
+        <span className="font-extrabold text-gold-accent">لوحة التحكم</span>
         <button
           onClick={() => setOpen(true)}
           aria-label="فتح القائمة"

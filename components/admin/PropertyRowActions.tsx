@@ -25,7 +25,7 @@ export default function PropertyRowActions({
       <div className="flex items-center gap-3">
         <Link
           href={`/admin/properties/${property.id}/edit`}
-          className="text-white/60 hover:text-brand-gold"
+          className="text-white/60 hover:text-gold-accent"
         >
           <Pencil size={16} />
         </Link>

@@ -45,7 +45,7 @@ export default function OffersSection({ offers }: { offers: Offer[] }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-black to-transparent" />
               </div>
               <div className="p-4">
-                <h3 className="font-bold text-brand-gold group-hover:underline">
+                <h3 className="font-bold text-gold-accent group-hover:underline">
                   {offer.title}
                 </h3>
                 {offer.price && (
@@ -56,7 +56,7 @@ export default function OffersSection({ offers }: { offers: Offer[] }) {
                     {offer.description}
                   </p>
                 )}
-                <span className="mt-3 inline-block text-sm text-brand-gold">
+                <span className="mt-3 inline-block text-sm text-gold-accent">
                   عرض التفاصيل ←
                 </span>
               </div>

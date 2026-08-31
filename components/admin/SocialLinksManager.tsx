@@ -70,7 +70,7 @@ export default function SocialLinksManager({
           return (
             <div key={link.id} className="card-base flex flex-wrap items-center gap-3 p-4">
               <GripVertical size={16} className="text-white/30" />
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-gold/10 text-gold-accent">
                 <IconComp size={18} />
               </span>
               <div className="flex-1">
@@ -105,7 +105,7 @@ export default function SocialLinksManager({
                   setEditing(link);
                   setShowForm(true);
                 }}
-                className="text-white/60 hover:text-brand-gold"
+                className="text-white/60 hover:text-gold-accent"
               >
                 <Pencil size={16} />
               </button>

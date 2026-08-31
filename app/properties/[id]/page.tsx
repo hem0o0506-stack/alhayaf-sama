@@ -170,7 +170,7 @@ export default async function PropertyDetailPage({
               </span>
             )}
             {property.is_featured && (
-              <span className="flex items-center gap-1 rounded-full bg-brand-gold/20 px-3 py-1 text-xs font-bold text-brand-gold">
+              <span className="flex items-center gap-1 rounded-full bg-brand-gold/20 px-3 py-1 text-xs font-bold text-gold-accent">
                 <Star size={12} fill="currentColor" /> مميز
               </span>
             )}
@@ -182,7 +182,7 @@ export default async function PropertyDetailPage({
           </div>
 
           {isUnavailable && statusConfig && StatusIcon && (
-            <div className="mb-4 flex items-center justify-center gap-2 rounded-xl border border-brand-gold/50 bg-brand-gold/10 px-4 py-3 text-lg font-extrabold text-brand-gold">
+            <div className="mb-4 flex items-center justify-center gap-2 rounded-xl border border-brand-gold/50 bg-brand-gold/10 px-4 py-3 text-lg font-extrabold text-gold-accent">
               <StatusIcon size={22} />
               الحالة: {statusConfig.label}
             </div>
@@ -198,7 +198,7 @@ export default async function PropertyDetailPage({
             />
           </div>
 
-          <div className="mt-1 flex items-center gap-2 text-sm text-brand-gold/80">
+          <div className="mt-1 flex items-center gap-2 text-sm text-gold-accent/80">
             {property.category && CATEGORY_LABELS[property.category] && (
               <span>{CATEGORY_LABELS[property.category]}</span>
             )}
@@ -215,7 +215,7 @@ export default async function PropertyDetailPage({
           )}
 
           {priceMain && (
-            <p className="mt-4 text-3xl font-extrabold text-brand-gold">{priceMain}</p>
+            <p className="mt-4 text-3xl font-extrabold text-gold-accent">{priceMain}</p>
           )}
           {priceBid && <p className="mt-1 text-sm font-bold text-white/70">{priceBid}</p>}
 
@@ -263,7 +263,7 @@ export default async function PropertyDetailPage({
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {hasAreas && (
           <AnimatedSection className="card-base p-6">
-            <h2 className="mb-3 font-bold text-brand-gold">المساحات والأبعاد</h2>
+            <h2 className="mb-3 font-bold text-gold-accent">المساحات والأبعاد</h2>
             <InfoRow label="مساحة الأرض" value={property.land_area && `${property.land_area} م²`} />
             <InfoRow label="مسطح البناء" value={property.building_area && `${property.building_area} م²`} />
             <InfoRow label="مساحة العقار" value={property.area_sqm && `${property.area_sqm} م²`} />
@@ -277,7 +277,7 @@ export default async function PropertyDetailPage({
 
         {hasBuilding && (
           <AnimatedSection className="card-base p-6">
-            <h2 className="mb-3 font-bold text-brand-gold">تفاصيل المبنى</h2>
+            <h2 className="mb-3 font-bold text-gold-accent">تفاصيل المبنى</h2>
             <InfoRow label="عدد الغرف" value={property.rooms} />
             <InfoRow label="غرف النوم" value={property.bedrooms} />
             <InfoRow label="الحمامات" value={property.bathrooms} />
@@ -293,7 +293,7 @@ export default async function PropertyDetailPage({
 
         {validStreets.length > 0 && (
           <AnimatedSection className="card-base p-6">
-            <h2 className="mb-3 font-bold text-brand-gold">الشوارع المحيطة</h2>
+            <h2 className="mb-3 font-bold text-gold-accent">الشوارع المحيطة</h2>
             <ul className="space-y-2">
               {validStreets.map((street, i) => (
                 <li key={i} className="flex items-center gap-2 text-sm text-white/80">
@@ -308,7 +308,7 @@ export default async function PropertyDetailPage({
 
         {facades.length > 0 && (
           <AnimatedSection className="card-base p-6">
-            <h2 className="mb-3 font-bold text-brand-gold">الواجهات</h2>
+            <h2 className="mb-3 font-bold text-gold-accent">الواجهات</h2>
             <div className="flex flex-wrap gap-2">
               {facades.map((f: string) => (
                 <span key={f} className="rounded-full bg-white/5 px-3 py-1 text-sm text-white/80">
@@ -321,10 +321,10 @@ export default async function PropertyDetailPage({
 
         {features.length > 0 && (
           <AnimatedSection className="card-base p-6">
-            <h2 className="mb-3 font-bold text-brand-gold">المميزات والخدمات</h2>
+            <h2 className="mb-3 font-bold text-gold-accent">المميزات والخدمات</h2>
             <div className="flex flex-wrap gap-2">
               {features.map((f: string) => (
-                <span key={f} className="flex items-center gap-1 rounded-full bg-brand-gold/10 px-3 py-1 text-sm text-brand-gold">
+                <span key={f} className="flex items-center gap-1 rounded-full bg-brand-gold/10 px-3 py-1 text-sm text-gold-accent">
                   <CheckCircle2 size={13} />
                   {f}
                 </span>
@@ -335,14 +335,14 @@ export default async function PropertyDetailPage({
 
         {property.description && (
           <AnimatedSection className="card-base p-6 md:col-span-2">
-            <h2 className="mb-3 font-bold text-brand-gold">وصف العقار</h2>
+            <h2 className="mb-3 font-bold text-gold-accent">وصف العقار</h2>
             <p className="whitespace-pre-line leading-8 text-white/70">{property.description}</p>
           </AnimatedSection>
         )}
 
         {property.additional_info && (
           <AnimatedSection className="card-base p-6 md:col-span-2">
-            <h2 className="mb-3 font-bold text-brand-gold">معلومات إضافية</h2>
+            <h2 className="mb-3 font-bold text-gold-accent">معلومات إضافية</h2>
             <p className="whitespace-pre-line leading-8 text-white/70">{property.additional_info}</p>
           </AnimatedSection>
         )}

@@ -52,7 +52,7 @@ export default async function Footer() {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-white/80 transition-all duration-300 hover:border-brand-gold hover:text-brand-gold hover:shadow-glow"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-white/80 transition-all duration-300 hover:border-brand-gold hover:text-gold-accent hover:shadow-glow"
                     aria-label={link.label}
                     title={link.label}
                   >
@@ -64,10 +64,10 @@ export default async function Footer() {
           )}
 
           <div className="flex gap-6 text-sm text-white/50">
-            <Link href="/properties" className="hover:text-brand-gold">
+            <Link href="/properties" className="hover:text-gold-accent">
               العقارات
             </Link>
-            <Link href="/contact" className="hover:text-brand-gold">
+            <Link href="/contact" className="hover:text-gold-accent">
               تواصل معنا
             </Link>
           </div>

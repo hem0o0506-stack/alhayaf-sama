@@ -56,7 +56,7 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
         </div>
       )}
 
-      <p className="rounded-lg bg-brand-gold/10 p-3 text-xs text-brand-gold">
+      <p className="rounded-lg bg-brand-gold/10 p-3 text-xs text-gold-accent">
         جميع الحقول اختيارية — أي حقل تتركه فارغاً لن يظهر للمستخدم إطلاقاً.
       </p>
 

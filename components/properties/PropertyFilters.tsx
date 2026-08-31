@@ -49,7 +49,7 @@ export default function PropertyFilters() {
 
         <button
           onClick={() => setShowAdvanced(!showAdvanced)}
-          className="flex items-center gap-2 rounded-full border border-brand-gold/40 px-4 py-2.5 text-sm text-brand-gold"
+          className="flex items-center gap-2 rounded-full border border-brand-gold/40 px-4 py-2.5 text-sm text-gold-accent"
         >
           <SlidersHorizontal size={16} />
           فلاتر متقدمة

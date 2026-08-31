@@ -74,7 +74,7 @@ export default function SettingsForm({
       </div>
 
       <div className="border-t border-white/10 pt-5">
-        <h2 className="mb-4 font-bold text-brand-gold">معلومات المكتب</h2>
+        <h2 className="mb-4 font-bold text-gold-accent">معلومات المكتب</h2>
       </div>
 
       <div>

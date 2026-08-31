@@ -40,7 +40,7 @@ export default async function AdminPropertiesPage() {
               )}
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                 {price && (
-                  <span className="font-bold text-brand-gold">{price}</span>
+                  <span className="font-bold text-gold-accent">{price}</span>
                 )}
                 <StatusDropdown propertyId={property.id} initialStatus={property.status} />
               </div>
@@ -89,7 +89,7 @@ export default async function AdminPropertiesPage() {
                   <td className="p-4 text-white/60">
                     {[property.district, property.city].filter(Boolean).join('، ') || '—'}
                   </td>
-                  <td className="p-4 text-brand-gold">{price ?? '—'}</td>
+                  <td className="p-4 text-gold-accent">{price ?? '—'}</td>
                   <td className="p-4">
                     <StatusDropdown propertyId={property.id} initialStatus={property.status} />
                   </td>

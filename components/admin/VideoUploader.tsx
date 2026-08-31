@@ -102,7 +102,7 @@ export default function VideoUploader({
 
       {progress !== null ? (
         <div className="rounded-xl border border-brand-gold/40 bg-brand-gold/5 p-5 text-center">
-          <Loader2 className="mx-auto mb-2 animate-spin text-brand-gold" size={24} />
+          <Loader2 className="mx-auto mb-2 animate-spin text-gold-accent" size={24} />
           <p className="text-sm text-white/70">جاري رفع الفيديو... {progress}%</p>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
             <div
@@ -112,7 +112,7 @@ export default function VideoUploader({
           </div>
         </div>
       ) : (
-        <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-white/15 p-6 text-white/50 hover:border-brand-gold hover:text-brand-gold">
+        <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-white/15 p-6 text-white/50 hover:border-brand-gold hover:text-gold-accent">
           {videoUrl ? <PlayCircle size={26} /> : <UploadCloud size={26} />}
           <span className="text-sm">
             {videoUrl ? 'اضغط لاستبدال الفيديو' : 'اضغط لرفع فيديو من جهازك'}

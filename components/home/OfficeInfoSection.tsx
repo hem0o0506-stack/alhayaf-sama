@@ -60,7 +60,7 @@ export default async function OfficeInfoSection() {
       <AnimatedSection>
         <div className="card-base border-brand-gold/20 p-6 md:p-10">
           <div className="mb-6 flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-gold-accent">
               <Building2 size={20} />
             </span>
             <h2 className="text-xl font-extrabold md:text-2xl">
@@ -82,7 +82,7 @@ export default async function OfficeInfoSection() {
                 const Icon = item.icon;
                 const content = (
                   <>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-gold-accent">
                       <Icon size={16} />
                     </span>
                     <span className="min-w-0 flex-1 truncate">{item.label}</span>
@@ -95,7 +95,7 @@ export default async function OfficeInfoSection() {
                     href={item.href}
                     target={item.href.startsWith('http') ? '_blank' : undefined}
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 rounded-lg p-2 text-sm text-white/80 transition-colors hover:bg-white/5 hover:text-brand-gold"
+                    className="flex items-center gap-3 rounded-lg p-2 text-sm text-white/80 transition-colors hover:bg-white/5 hover:text-gold-accent"
                   >
                     {content}
                   </a>

@@ -142,7 +142,7 @@ export default function ShareButton({
                 }}
                 className="flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-white hover:bg-white/5"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-gold/15 text-brand-gold">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-gold/15 text-gold-accent">
                   <Link2 size={20} />
                 </span>
                 نسخ الرابط

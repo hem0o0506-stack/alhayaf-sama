@@ -42,7 +42,7 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="relative text-sm font-medium text-white/90 transition-colors hover:text-brand-gold group"
+              className="relative text-sm font-medium text-white/90 transition-colors hover:text-gold-accent group"
             >
               {link.label}
               <span className="absolute -bottom-1 right-0 h-[1.5px] w-0 bg-brand-gold transition-all duration-300 group-hover:w-full" />
@@ -77,7 +77,7 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="text-white/90 hover:text-brand-gold"
+                  className="text-white/90 hover:text-gold-accent"
                 >
                   {link.label}
                 </Link>

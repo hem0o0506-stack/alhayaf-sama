@@ -43,7 +43,7 @@ export default function StatusDropdown({
           </option>
         ))}
       </select>
-      {isPending && <Loader2 size={14} className="animate-spin text-brand-gold" />}
+      {isPending && <Loader2 size={14} className="animate-spin text-gold-accent" />}
       {saved && !isPending && <Check size={14} className="text-green-400" />}
     </div>
   );

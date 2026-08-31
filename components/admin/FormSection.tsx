@@ -24,7 +24,7 @@ export default function FormSection({
         className="flex w-full items-center justify-between px-5 py-4 text-right transition-colors hover:bg-white/5"
       >
         <div>
-          <h3 className="font-bold text-brand-gold">{title}</h3>
+          <h3 className="font-bold text-gold-accent">{title}</h3>
           {subtitle && <p className="mt-0.5 text-xs text-white/40">{subtitle}</p>}
         </div>
         <ChevronDown

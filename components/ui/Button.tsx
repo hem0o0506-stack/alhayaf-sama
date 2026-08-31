@@ -17,8 +17,8 @@ export default function Button({
   const variants = {
     gold: 'bg-brand-gold text-brand-black hover:shadow-glow hover:scale-[1.02]',
     outline:
-      'border border-brand-gold/60 text-brand-gold hover:bg-brand-gold/10',
-    ghost: 'text-white/80 hover:text-brand-gold',
+      'border border-brand-gold/60 text-gold-accent hover:bg-brand-gold/10',
+    ghost: 'text-white/80 hover:text-gold-accent',
     danger: 'bg-red-600/90 text-white hover:bg-red-600',
   };
 
