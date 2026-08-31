@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { Plus } from 'lucide-react';
 import { formatPriceDisplay } from '@/lib/utils';
-import { STATUS_CONFIG } from '@/components/properties/StatusOverlay';
 import PropertyRowActions from '@/components/admin/PropertyRowActions';
+import StatusDropdown from '@/components/admin/StatusDropdown';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,9 +42,7 @@ export default async function AdminPropertiesPage() {
                 {price && (
                   <span className="font-bold text-brand-gold">{price}</span>
                 )}
-                <span className="rounded-full bg-white/10 px-2 py-0.5 text-white/70">
-                  {STATUS_CONFIG[property.status]?.label ?? property.status}
-                </span>
+                <StatusDropdown propertyId={property.id} initialStatus={property.status} />
               </div>
 
               <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
@@ -92,8 +90,8 @@ export default async function AdminPropertiesPage() {
                     {[property.district, property.city].filter(Boolean).join('، ') || '—'}
                   </td>
                   <td className="p-4 text-brand-gold">{price ?? '—'}</td>
-                  <td className="p-4 text-white/60">
-                    {STATUS_CONFIG[property.status]?.label ?? property.status}
+                  <td className="p-4">
+                    <StatusDropdown propertyId={property.id} initialStatus={property.status} />
                   </td>
                   <td className="p-4">
                     <PropertyRowActions property={property as any} field="is_featured" />

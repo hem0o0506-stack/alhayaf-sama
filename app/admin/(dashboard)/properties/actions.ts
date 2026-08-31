@@ -219,6 +219,14 @@ export async function togglePropertyField(
   return { success: true };
 }
 
+export async function updatePropertyStatus(id: string, status: string) {
+  const supabase = createClient();
+  const { error } = await supabase.from('properties').update({ status }).eq('id', id);
+  if (error) return { error: error.message };
+  revalidateAll(id);
+  return { success: true };
+}
+
 export async function deletePropertyImage(imageId: string) {
   const supabase = createClient();
   const { error } = await supabase.from('property_images').delete().eq('id', imageId);
