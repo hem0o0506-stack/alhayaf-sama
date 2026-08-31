@@ -8,6 +8,7 @@ import FormSection from '@/components/admin/FormSection';
 import StreetsEditor from '@/components/admin/StreetsEditor';
 import PropertyLinksEditor from '@/components/admin/PropertyLinksEditor';
 import CustomTagsEditor from '@/components/admin/CustomTagsEditor';
+import LocationPicker from '@/components/admin/LocationPickerLoader';
 import VideoUploader from '@/components/admin/VideoUploader';
 import { createProperty, updateProperty } from '@/app/admin/(dashboard)/properties/actions';
 import {
@@ -216,34 +217,12 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
           <label className={labelClass}>رابط Google Maps (اختياري)</label>
           <input name="map_url" defaultValue={property?.map_url ?? ''} className={inputClass} />
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          <div>
-            <label className={labelClass}>خط العرض Latitude (لإظهار العقار على الخريطة)</label>
-            <input
-              name="latitude"
-              type="number"
-              step="0.0000001"
-              defaultValue={property?.latitude ?? ''}
-              placeholder="مثال: 27.5219"
-              className={inputClass}
-            />
-          </div>
-          <div>
-            <label className={labelClass}>خط الطول Longitude</label>
-            <input
-              name="longitude"
-              type="number"
-              step="0.0000001"
-              defaultValue={property?.longitude ?? ''}
-              placeholder="مثال: 41.6907"
-              className={inputClass}
-            />
-          </div>
+        <div>
+          <label className={labelClass}>
+            موقع العقار على الخريطة (اختياري — لإظهاره في خريطة الموقع)
+          </label>
+          <LocationPicker initialLat={property?.latitude} initialLng={property?.longitude} />
         </div>
-        <p className="text-xs text-white/40">
-          يمكنك نسخ الإحداثيات من تطبيق خرائط جوجل بالضغط المطوّل على الموقع.
-          إن تُركت فارغة، لن يظهر العقار على خريطة الموقع فقط (يبقى منشوراً بشكل طبيعي).
-        </p>
       </FormSection>
 
       {/* 4. المساحات والأبعاد */}
