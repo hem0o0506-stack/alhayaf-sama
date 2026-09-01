@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import Logo from './Logo';
 import * as Icons from 'lucide-react';
+import { resolveSocialIcon } from '@/lib/socialIcons';
 
 export default async function Footer() {
   const supabase = createClient();
@@ -15,7 +16,13 @@ export default async function Footer() {
   const { data: settingsRows } = await supabase
     .from('site_settings')
     .select('*')
-    .in('key', ['site_name', 'office_name', 'office_address']);
+    .in('key', [
+      'site_name',
+      'office_name',
+      'office_address',
+      'footer_tagline',
+      'footer_copyright',
+    ]);
 
   const settings = Object.fromEntries(
     (settingsRows ?? []).map((s) => [s.key, (s.value ?? '').trim()])
@@ -23,6 +30,8 @@ export default async function Footer() {
 
   const displayName =
     settings.office_name || settings.site_name || 'الهياف سما للعقارات';
+  const tagline = settings.footer_tagline || `${displayName} — شريكك الموثوق في بيع وإيجار العقارات.`;
+  const copyrightText = settings.footer_copyright || 'جميع الحقوق محفوظة';
 
   return (
     <footer className="border-t border-white/10 bg-surface">
@@ -30,13 +39,13 @@ export default async function Footer() {
         <div className="flex flex-col items-center gap-6 text-center">
           <Logo size="sm" />
 
-          <p className="max-w-md text-sm text-white/60">
-            {displayName} — شريكك الموثوق في بيع وإيجار العقارات.
+          <p className="max-w-md whitespace-pre-line text-sm text-white/60">
+            {tagline}
           </p>
 
           {settings.office_address && (
-            <p className="flex items-center gap-1.5 text-xs text-white/40">
-              <Icons.MapPin size={13} />
+            <p className="flex items-start gap-1.5 whitespace-pre-line text-xs text-white/40">
+              <Icons.MapPin size={13} className="mt-0.5 shrink-0" />
               {settings.office_address}
             </p>
           )}
@@ -45,7 +54,7 @@ export default async function Footer() {
           {socialLinks && socialLinks.length > 0 && (
             <div className="flex flex-wrap justify-center gap-4">
               {socialLinks.map((link) => {
-                const IconComp = (Icons as any)[link.icon_key] ?? Icons.Link2;
+                const IconComp = resolveSocialIcon(link.icon_key);
                 return (
                   <a
                     key={link.id}
@@ -73,7 +82,7 @@ export default async function Footer() {
           </div>
 
           <p className="text-xs text-white/30">
-            © {new Date().getFullYear()} جميع الحقوق محفوظة — {displayName}
+            © {new Date().getFullYear()} {copyrightText} — {displayName}
           </p>
         </div>
       </div>

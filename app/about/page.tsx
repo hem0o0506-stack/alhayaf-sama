@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { createClient } from '@/lib/supabase/server';
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import OfficeInfoSection from '@/components/home/OfficeInfoSection';
@@ -9,55 +8,36 @@ export const revalidate = 60;
 
 export default async function AboutPage() {
   const supabase = createClient();
-  const { data: aboutBlock } = await supabase
-    .from('content_blocks')
+  const { data: rows } = await supabase
+    .from('site_settings')
     .select('*')
-    .eq('placement', 'home')
-    .eq('is_active', true)
-    .order('sort_order')
-    .limit(1)
-    .maybeSingle();
+    .in('key', ['about_title', 'about_body']);
+
+  const s = Object.fromEntries((rows ?? []).map((r) => [r.key, r.value ?? '']));
+  const title = s.about_title || 'من نحن';
+  const body = s.about_body;
 
   return (
     <div>
       <PageViewTracker path="/about" />
 
-      <div className="section-padding mx-auto max-w-5xl">
+      <div className="section-padding mx-auto max-w-4xl">
         <AnimatedSection className="mb-10 text-center">
           <h1 className="text-3xl font-extrabold">
-            <span className="gold-text-gradient">من</span> نحن
+            <span className="gold-text-gradient">{title}</span>
           </h1>
         </AnimatedSection>
 
-        {aboutBlock ? (
-          <div className="grid items-center gap-10 md:grid-cols-2">
-            {aboutBlock.image_url && (
-              <AnimatedSection direction="right">
-                <div className="relative aspect-video overflow-hidden rounded-2xl border border-brand-gold/20 shadow-glow">
-                  <Image
-                    src={aboutBlock.image_url}
-                    alt={aboutBlock.title ?? 'من نحن'}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-              </AnimatedSection>
-            )}
-            <AnimatedSection direction="left" delay={0.15}>
-              {aboutBlock.title && (
-                <h2 className="text-xl font-bold text-gold-accent">{aboutBlock.title}</h2>
-              )}
-              {aboutBlock.body && (
-                <p className="mt-4 whitespace-pre-line leading-8 text-white/70">
-                  {aboutBlock.body}
-                </p>
-              )}
-            </AnimatedSection>
-          </div>
+        {body ? (
+          <AnimatedSection delay={0.1}>
+            <p className="whitespace-pre-line text-center leading-9 text-white/70">
+              {body}
+            </p>
+          </AnimatedSection>
         ) : (
           <p className="text-center text-white/50">
-            لم تتم إضافة محتوى &quot;من نحن&quot; بعد.
+            لم تتم إضافة محتوى &quot;من نحن&quot; بعد — يمكن إضافته من لوحة
+            التحكم ← الإعدادات ← محتوى الموقع ← صفحة من نحن.
           </p>
         )}
       </div>

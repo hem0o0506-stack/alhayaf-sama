@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import * as Icons from 'lucide-react';
 import { Plus, Trash2, Pencil, GripVertical, X } from 'lucide-react';
 import Button from '@/components/ui/Button';
+import { SOCIAL_PLATFORMS, resolveSocialIcon } from '@/lib/socialIcons';
 import {
   createSocialLink,
   updateSocialLink,
@@ -11,19 +11,6 @@ import {
   toggleSocialLinkVisibility,
 } from '@/app/admin/(dashboard)/social-links/actions';
 import type { SocialLink } from '@/types/database.types';
-
-const ICON_OPTIONS = [
-  'MessageCircle',
-  'Instagram',
-  'Twitter',
-  'Phone',
-  'Map',
-  'Globe',
-  'Facebook',
-  'Youtube',
-  'Send',
-  'Link2',
-];
 
 export default function SocialLinksManager({
   initialLinks,
@@ -66,7 +53,7 @@ export default function SocialLinksManager({
 
       <div className="space-y-3">
         {links.map((link) => {
-          const IconComp = (Icons as any)[link.icon_key] ?? Icons.Link2;
+          const IconComp = resolveSocialIcon(link.icon_key);
           return (
             <div key={link.id} className="card-base flex flex-wrap items-center gap-3 p-4">
               <GripVertical size={16} className="text-white/30" />
@@ -157,19 +144,22 @@ export default function SocialLinksManager({
 
               <div>
                 <label className="mb-1.5 block text-sm text-white/80">
-                  الأيقونة
+                  المنصة / الأيقونة
                 </label>
                 <select
                   name="icon_key"
-                  defaultValue={editing?.icon_key ?? 'Link2'}
+                  defaultValue={editing?.icon_key ?? 'other'}
                   className="w-full rounded-lg border border-white/10 bg-surface px-4 py-2.5 text-sm outline-none focus:border-brand-gold"
                 >
-                  {ICON_OPTIONS.map((icon) => (
-                    <option key={icon} value={icon}>
-                      {icon}
+                  {SOCIAL_PLATFORMS.map((platform) => (
+                    <option key={platform.key} value={platform.key}>
+                      {platform.label}
                     </option>
                   ))}
                 </select>
+                <p className="mt-1 text-xs text-white/40">
+                  اختر "أخرى" لأي منصة غير موجودة بالقائمة — ستظهر بأيقونة عامة.
+                </p>
               </div>
 
               <div>

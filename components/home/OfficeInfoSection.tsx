@@ -85,7 +85,9 @@ export default async function OfficeInfoSection() {
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-gold-accent">
                       <Icon size={16} />
                     </span>
-                    <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                    <span className="min-w-0 flex-1 whitespace-normal break-words">
+                      {item.label}
+                    </span>
                   </>
                 );
 

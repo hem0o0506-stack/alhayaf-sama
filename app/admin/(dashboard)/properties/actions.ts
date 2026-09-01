@@ -151,6 +151,36 @@ async function uploadImages(
   return null;
 }
 
+/** يحفظ المعلومات الداخلية الخاصة بالأدمن في جدول منفصل تماماً — هذا
+ * الجدول لا تربطه أي سياسة قراءة عامة، فحتى لو حاول أي زائر جلب بيانات
+ * العقار مباشرة من قاعدة البيانات، لن يحصل على أي من هذه الحقول إطلاقاً. */
+async function saveInternalInfo(supabase: any, propertyId: string, formData: FormData) {
+  const internalData = {
+    property_id: propertyId,
+    owner_name: txt(formData, 'owner_name'),
+    owner_phone: txt(formData, 'owner_phone'),
+    owner_whatsapp: txt(formData, 'owner_whatsapp'),
+    referred_by: txt(formData, 'referred_by'),
+    internal_reference: txt(formData, 'internal_reference'),
+    commission_value: txt(formData, 'commission_value'),
+    contact_status: txt(formData, 'contact_status'),
+    last_contact_date: txt(formData, 'last_contact_date'),
+    internal_notes: txt(formData, 'internal_notes'),
+    extra_info: txt(formData, 'extra_info'),
+  };
+
+  // لا نحفظ صفاً فارغاً بالكامل بلا داعٍ
+  const hasAnyValue = Object.entries(internalData).some(
+    ([key, v]) => key !== 'property_id' && v
+  );
+  if (!hasAnyValue) return null;
+
+  const { error } = await supabase
+    .from('property_internal_info')
+    .upsert(internalData, { onConflict: 'property_id' });
+  return error ? `فشل حفظ المعلومات الداخلية: ${error.message}` : null;
+}
+
 function revalidateAll(id?: string) {
   revalidatePath('/admin/properties');
   revalidatePath('/properties');
@@ -177,6 +207,9 @@ export async function createProperty(formData: FormData) {
   const linkErr = await saveCustomLinks(supabase, property.id, formData, false);
   if (linkErr) return { error: linkErr };
 
+  const internalErr = await saveInternalInfo(supabase, property.id, formData);
+  if (internalErr) return { error: internalErr };
+
   revalidateAll(property.id);
   return { success: true, id: property.id };
 }
@@ -194,6 +227,9 @@ export async function updateProperty(id: string, formData: FormData) {
 
   const linkErr = await saveCustomLinks(supabase, id, formData, true);
   if (linkErr) return { error: linkErr };
+
+  const internalErr = await saveInternalInfo(supabase, id, formData);
+  if (internalErr) return { error: internalErr };
 
   revalidateAll(id);
   return { success: true };

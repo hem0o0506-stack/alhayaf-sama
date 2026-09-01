@@ -1,4 +1,4 @@
-import * as Icons from 'lucide-react';
+import { resolveSocialIcon } from '@/lib/socialIcons';
 import { createClient } from '@/lib/supabase/server';
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import OfficeInfoSection from '@/components/home/OfficeInfoSection';
@@ -8,11 +8,14 @@ export const revalidate = 30;
 
 export default async function ContactPage() {
   const supabase = createClient();
-  const { data: links } = await supabase
-    .from('social_links')
-    .select('*')
-    .eq('is_visible', true)
-    .order('sort_order');
+  const [{ data: links }, { data: textRows }] = await Promise.all([
+    supabase.from('social_links').select('*').eq('is_visible', true).order('sort_order'),
+    supabase.from('site_settings').select('*').in('key', ['contact_title', 'contact_subtitle']),
+  ]);
+
+  const s = Object.fromEntries((textRows ?? []).map((r) => [r.key, r.value ?? '']));
+  const title = s.contact_title || 'تواصل معنا';
+  const subtitle = s.contact_subtitle || 'نسعد بتواصلكم معنا عبر أي من القنوات التالية';
 
   return (
     <div>
@@ -21,17 +24,15 @@ export default async function ContactPage() {
       <div className="section-padding mx-auto max-w-5xl pb-0">
         <AnimatedSection className="mb-12 text-center">
           <h1 className="text-3xl font-extrabold">
-            <span className="gold-text-gradient">تواصل</span> معنا
+            <span className="gold-text-gradient">{title}</span>
           </h1>
-          <p className="mt-3 text-white/60">
-            نسعد بتواصلكم معنا عبر أي من القنوات التالية
-          </p>
+          <p className="mt-3 whitespace-pre-line text-white/60">{subtitle}</p>
         </AnimatedSection>
 
         {links && links.length > 0 ? (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {links.map((link, i) => {
-              const IconComp = (Icons as any)[link.icon_key] ?? Icons.Link2;
+              const IconComp = resolveSocialIcon(link.icon_key);
               return (
                 <AnimatedSection key={link.id} delay={i * 0.06}>
                   <a

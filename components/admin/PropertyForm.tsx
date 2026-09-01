@@ -9,6 +9,7 @@ import StreetsEditor from '@/components/admin/StreetsEditor';
 import PropertyLinksEditor from '@/components/admin/PropertyLinksEditor';
 import CustomTagsEditor from '@/components/admin/CustomTagsEditor';
 import LocationPicker from '@/components/admin/LocationPickerLoader';
+import InternalInfoSection from '@/components/admin/InternalInfoSection';
 import VideoUploader from '@/components/admin/VideoUploader';
 import { createProperty, updateProperty } from '@/app/admin/(dashboard)/properties/actions';
 import {
@@ -369,7 +370,11 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
           <input
             type="date"
             name="published_at"
-            defaultValue={property?.published_at ? property.published_at.slice(0, 10) : ''}
+            defaultValue={
+              property?.published_at
+                ? property.published_at.slice(0, 10)
+                : new Date().toISOString().slice(0, 10)
+            }
             className={inputClass}
           />
           <p className="mt-1 text-xs text-white/40">
@@ -423,6 +428,11 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
             className={inputClass}
           />
         </div>
+      </FormSection>
+
+      {/* 13. معلومات داخلية خاصة بالإدارة — لا تظهر للزوار إطلاقاً */}
+      <FormSection title="13. معلومات داخلية خاصة بالإدارة 🔒">
+        <InternalInfoSection info={property?.property_internal_info} />
       </FormSection>
 
       <div className="sticky bottom-0 border-t border-white/10 bg-surface py-4">

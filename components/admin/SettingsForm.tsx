@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { updateSiteSettings } from '@/app/admin/(dashboard)/settings/actions';
 import Button from '@/components/ui/Button';
+import FormSection from '@/components/admin/FormSection';
 
 export default function SettingsForm({
   settings,
@@ -17,6 +18,7 @@ export default function SettingsForm({
     startTransition(async () => {
       await updateSiteSettings(formData);
       setSaved(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 
@@ -25,122 +27,171 @@ export default function SettingsForm({
   const labelClass = 'mb-1.5 block text-sm font-medium text-white/80';
 
   return (
-    <form action={handleSubmit} className="card-base max-w-2xl space-y-5 p-6 md:p-8">
-      <div>
-        <label className={labelClass}>اسم الموقع</label>
-        <input
-          name="site_name"
-          defaultValue={settings.site_name ?? ''}
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label className={labelClass}>عنوان Hero (الصفحة الرئيسية)</label>
-        <input
-          name="hero_title"
-          defaultValue={settings.hero_title ?? ''}
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label className={labelClass}>وصف Hero</label>
-        <textarea
-          name="hero_subtitle"
-          rows={3}
-          defaultValue={settings.hero_subtitle ?? ''}
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label className={labelClass}>رقم الهاتف</label>
-        <input
-          name="phone_number"
-          defaultValue={settings.phone_number ?? ''}
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label className={labelClass}>رقم واتساب (مع رمز الدولة، بدون +)</label>
-        <input
-          name="whatsapp_number"
-          placeholder="9665xxxxxxxx"
-          defaultValue={settings.whatsapp_number ?? ''}
-          className={inputClass}
-        />
-      </div>
-
-      <div className="border-t border-white/10 pt-5">
-        <h2 className="mb-4 font-bold text-gold-accent">معلومات المكتب</h2>
-      </div>
-
-      <div>
-        <label className={labelClass}>اسم المكتب</label>
-        <input
-          name="office_name"
-          defaultValue={settings.office_name ?? ''}
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label className={labelClass}>وصف المكتب</label>
-        <textarea
-          name="office_description"
-          rows={3}
-          defaultValue={settings.office_description ?? ''}
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label className={labelClass}>البريد الإلكتروني</label>
-        <input
-          name="office_email"
-          type="email"
-          defaultValue={settings.office_email ?? ''}
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label className={labelClass}>الموقع الإلكتروني</label>
-        <input
-          name="office_website"
-          defaultValue={settings.office_website ?? ''}
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label className={labelClass}>عنوان المكتب</label>
-        <input
-          name="office_address"
-          defaultValue={settings.office_address ?? ''}
-          className={inputClass}
-        />
-      </div>
-
-      <div>
-        <label className={labelClass}>شعار الموقع</label>
-        <input type="file" name="logo" accept="image/*" className={inputClass} />
-        {settings.logo_url && (
-          <p className="mt-1 truncate text-xs text-white/40">
-            الشعار الحالي: {settings.logo_url}
-          </p>
-        )}
-      </div>
-
+    <form action={handleSubmit} className="max-w-3xl space-y-4">
       {saved && (
-        <p className="text-sm text-green-400">تم حفظ الإعدادات بنجاح ✓</p>
+        <p className="rounded-lg border border-green-400/30 bg-green-400/10 p-3 text-sm text-green-400">
+          تم حفظ الإعدادات بنجاح ✓ — التغييرات ستظهر في الموقع خلال لحظات.
+        </p>
       )}
 
-      <Button type="submit" loading={isPending}>
-        حفظ الإعدادات
-      </Button>
+      {/* إعدادات عامة */}
+      <FormSection title="إعدادات عامة" defaultOpen>
+        <div>
+          <label className={labelClass}>اسم الموقع</label>
+          <input name="site_name" defaultValue={settings.site_name ?? ''} className={inputClass} />
+        </div>
+        <div>
+          <label className={labelClass}>رقم الهاتف</label>
+          <input name="phone_number" defaultValue={settings.phone_number ?? ''} className={inputClass} />
+        </div>
+        <div>
+          <label className={labelClass}>رقم واتساب (مع رمز الدولة، بدون +)</label>
+          <input
+            name="whatsapp_number"
+            placeholder="9665xxxxxxxx"
+            defaultValue={settings.whatsapp_number ?? ''}
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label className={labelClass}>شعار الموقع</label>
+          <input type="file" name="logo" accept="image/*" className={inputClass} />
+          {settings.logo_url && (
+            <p className="mt-1 truncate text-xs text-white/40">
+              الشعار الحالي محفوظ ✓ — اختر ملفاً جديداً فقط لاستبداله
+            </p>
+          )}
+        </div>
+      </FormSection>
+
+      {/* معلومات المكتب */}
+      <FormSection title="معلومات المكتب">
+        <div>
+          <label className={labelClass}>اسم المكتب</label>
+          <input name="office_name" defaultValue={settings.office_name ?? ''} className={inputClass} />
+        </div>
+        <div>
+          <label className={labelClass}>وصف المكتب</label>
+          <textarea
+            name="office_description"
+            rows={3}
+            defaultValue={settings.office_description ?? ''}
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label className={labelClass}>البريد الإلكتروني</label>
+          <input
+            name="office_email"
+            type="email"
+            defaultValue={settings.office_email ?? ''}
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label className={labelClass}>الموقع الإلكتروني</label>
+          <input name="office_website" defaultValue={settings.office_website ?? ''} className={inputClass} />
+        </div>
+        <div>
+          <label className={labelClass}>عنوان المكتب (يدعم النصوص الطويلة بالكامل)</label>
+          <textarea
+            name="office_address"
+            rows={2}
+            defaultValue={settings.office_address ?? ''}
+            className={inputClass}
+          />
+        </div>
+      </FormSection>
+
+      {/* محتوى الصفحة الرئيسية */}
+      <FormSection title="محتوى الموقع — الصفحة الرئيسية">
+        <div>
+          <label className={labelClass}>عنوان Hero</label>
+          <input name="hero_title" defaultValue={settings.hero_title ?? ''} className={inputClass} />
+        </div>
+        <div>
+          <label className={labelClass}>وصف Hero</label>
+          <textarea
+            name="hero_subtitle"
+            rows={2}
+            defaultValue={settings.hero_subtitle ?? ''}
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label className={labelClass}>عنوان قسم العقارات المميزة</label>
+          <input
+            name="home_featured_title"
+            defaultValue={settings.home_featured_title ?? ''}
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label className={labelClass}>وصف قسم العقارات المميزة</label>
+          <input
+            name="home_featured_subtitle"
+            defaultValue={settings.home_featured_subtitle ?? ''}
+            className={inputClass}
+          />
+        </div>
+      </FormSection>
+
+      {/* محتوى صفحة من نحن */}
+      <FormSection title="محتوى الموقع — صفحة من نحن">
+        <div>
+          <label className={labelClass}>عنوان الصفحة</label>
+          <input name="about_title" defaultValue={settings.about_title ?? ''} className={inputClass} />
+        </div>
+        <div>
+          <label className={labelClass}>النص الكامل</label>
+          <textarea
+            name="about_body"
+            rows={8}
+            defaultValue={settings.about_body ?? ''}
+            placeholder="اكتب هنا نبذة كاملة عن المكتب، خبرتكم، خدماتكم..."
+            className={inputClass}
+          />
+        </div>
+      </FormSection>
+
+      {/* محتوى صفحة تواصل معنا */}
+      <FormSection title="محتوى الموقع — صفحة تواصل معنا">
+        <div>
+          <label className={labelClass}>العنوان</label>
+          <input name="contact_title" defaultValue={settings.contact_title ?? ''} className={inputClass} />
+        </div>
+        <div>
+          <label className={labelClass}>النص التعريفي / رسالة ترحيبية</label>
+          <textarea
+            name="contact_subtitle"
+            rows={2}
+            defaultValue={settings.contact_subtitle ?? ''}
+            className={inputClass}
+          />
+        </div>
+      </FormSection>
+
+      {/* محتوى الفوتر */}
+      <FormSection title="محتوى الموقع — الفوتر">
+        <div>
+          <label className={labelClass}>الوصف المختصر أسفل الشعار</label>
+          <input name="footer_tagline" defaultValue={settings.footer_tagline ?? ''} className={inputClass} />
+        </div>
+        <div>
+          <label className={labelClass}>نص حقوق النشر</label>
+          <input
+            name="footer_copyright"
+            defaultValue={settings.footer_copyright ?? ''}
+            className={inputClass}
+          />
+        </div>
+      </FormSection>
+
+      <div className="sticky bottom-0 border-t border-white/10 bg-surface py-4">
+        <Button type="submit" loading={isPending}>
+          حفظ الإعدادات
+        </Button>
+      </div>
     </form>
   );
 }

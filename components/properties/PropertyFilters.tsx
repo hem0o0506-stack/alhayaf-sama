@@ -1,14 +1,40 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Search, SlidersHorizontal } from 'lucide-react';
 import { PROPERTY_CATEGORIES } from '@/lib/constants';
 
-export default function PropertyFilters() {
+interface CityDistrictPair {
+  city: string;
+  district: string;
+}
+
+export default function PropertyFilters({
+  purposes = [],
+  cityDistrictPairs = [],
+}: {
+  purposes?: string[];
+  cityDistrictPairs?: CityDistrictPair[];
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [showAdvanced, setShowAdvanced] = useState(false);
+
+  const selectedCity = searchParams.get('city') ?? '';
+
+  // القوائم مبنية بالكامل من العقارات الموجودة فعلياً — لا قيم ثابتة بالكود
+  const cities = useMemo(
+    () => Array.from(new Set(cityDistrictPairs.map((p) => p.city))).filter(Boolean).sort(),
+    [cityDistrictPairs]
+  );
+
+  const districts = useMemo(() => {
+    const relevant = selectedCity
+      ? cityDistrictPairs.filter((p) => p.city === selectedCity)
+      : cityDistrictPairs;
+    return Array.from(new Set(relevant.map((p) => p.district))).filter(Boolean).sort();
+  }, [cityDistrictPairs, selectedCity]);
 
   function updateParam(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
@@ -16,6 +42,10 @@ export default function PropertyFilters() {
       params.set(key, value);
     } else {
       params.delete(key);
+    }
+    // عند تغيير المدينة، نلغي اختيار الحي السابق لأنه قد لا ينتمي للمدينة الجديدة
+    if (key === 'city') {
+      params.delete('district');
     }
     router.push(`/properties?${params.toString()}`);
   }
@@ -37,15 +67,35 @@ export default function PropertyFilters() {
           />
         </div>
 
+        {/* نوع العرض — يظهر فقط الأنواع الموجودة فعلياً بالعقارات الحالية */}
         <select
-          defaultValue={searchParams.get('purpose') ?? ''}
+          value={searchParams.get('purpose') ?? ''}
           onChange={(e) => updateParam('purpose', e.target.value)}
           className="rounded-full border border-white/10 bg-surface px-4 py-2.5 text-sm outline-none focus:border-brand-gold"
         >
-          <option value="">للبيع أو الإيجار</option>
-          <option value="sale">للبيع</option>
-          <option value="rent">للإيجار</option>
+          <option value="">كل أنواع العروض</option>
+          {purposes.map((p) => (
+            <option key={p} value={p}>
+              {p}
+            </option>
+          ))}
         </select>
+
+        {/* المدينة — ديناميكية بالكامل من بيانات العقارات */}
+        {cities.length > 0 && (
+          <select
+            value={selectedCity}
+            onChange={(e) => updateParam('city', e.target.value)}
+            className="rounded-full border border-white/10 bg-surface px-4 py-2.5 text-sm outline-none focus:border-brand-gold"
+          >
+            <option value="">كل المدن</option>
+            {cities.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        )}
 
         <button
           onClick={() => setShowAdvanced(!showAdvanced)}
@@ -57,7 +107,7 @@ export default function PropertyFilters() {
       </div>
 
       {showAdvanced && (
-        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-6">
+        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
           <select
             defaultValue={searchParams.get('category') ?? ''}
             onChange={(e) => updateParam('category', e.target.value)}
@@ -70,13 +120,25 @@ export default function PropertyFilters() {
               </option>
             ))}
           </select>
-          <input
-            type="text"
-            placeholder="نوع العقار"
-            defaultValue={searchParams.get('type') ?? ''}
-            onChange={(e) => updateParam('type', e.target.value)}
-            className="rounded-lg border border-white/10 bg-surface px-3 py-2 text-sm outline-none focus:border-brand-gold"
-          />
+
+          {/* الحي — يعتمد على المدينة المختارة، ويتحدث تلقائياً عند تغييرها */}
+          {districts.length > 0 && (
+            <select
+              value={searchParams.get('district') ?? ''}
+              onChange={(e) => updateParam('district', e.target.value)}
+              className="rounded-lg border border-white/10 bg-surface px-3 py-2 text-sm outline-none focus:border-brand-gold"
+            >
+              <option value="">
+                {selectedCity ? `كل أحياء ${selectedCity}` : 'كل الأحياء'}
+              </option>
+              {districts.map((d) => (
+                <option key={d} value={d}>
+                  {d}
+                </option>
+              ))}
+            </select>
+          )}
+
           <input
             type="number"
             placeholder="أقل سعر"
@@ -96,13 +158,6 @@ export default function PropertyFilters() {
             placeholder="المساحة (م²)"
             defaultValue={searchParams.get('area') ?? ''}
             onChange={(e) => updateParam('area', e.target.value)}
-            className="rounded-lg border border-white/10 bg-surface px-3 py-2 text-sm outline-none focus:border-brand-gold"
-          />
-          <input
-            type="text"
-            placeholder="الحي"
-            defaultValue={searchParams.get('district') ?? ''}
-            onChange={(e) => updateParam('district', e.target.value)}
             className="rounded-lg border border-white/10 bg-surface px-3 py-2 text-sm outline-none focus:border-brand-gold"
           />
         </div>

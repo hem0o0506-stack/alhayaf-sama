@@ -109,10 +109,26 @@ export interface PropertyVideo {
   created_at: string;
 }
 
+export interface PropertyInternalInfo {
+  property_id: string;
+  owner_name: string | null;
+  owner_phone: string | null;
+  owner_whatsapp: string | null;
+  referred_by: string | null;
+  internal_reference: string | null;
+  commission_value: string | null;
+  contact_status: string | null;
+  last_contact_date: string | null;
+  internal_notes: string | null;
+  extra_info: string | null;
+  updated_at: string;
+}
+
 export interface PropertyWithImages extends Property {
   property_images: PropertyImage[];
   property_links?: PropertyLink[];
   property_videos?: PropertyVideo[];
+  property_internal_info?: PropertyInternalInfo | null;
 }
 
 export interface Offer {
@@ -170,6 +186,12 @@ export interface ContentBlock {
   link_url: string | null;
   sort_order: number;
   is_active: boolean;
+  is_animated: boolean;
+  start_date: string | null;
+  end_date: string | null;
+  days_of_week: number[] | null;
+  start_time: string | null;
+  end_time: string | null;
   created_at: string;
 }
 
@@ -208,6 +230,7 @@ export interface Database {
       property_images: TableDef<PropertyImage>;
       property_links: TableDef<PropertyLink>;
       property_videos: TableDef<PropertyVideo>;
+      property_internal_info: TableDef<PropertyInternalInfo>;
       offers: TableDef<Offer>;
       offer_images: TableDef<OfferImage>;
       social_links: TableDef<SocialLink>;

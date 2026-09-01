@@ -1,4 +1,4 @@
-import * as Icons from 'lucide-react';
+import { resolveSocialIcon } from '@/lib/socialIcons';
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import type { SocialLink } from '@/types/database.types';
 
@@ -19,7 +19,7 @@ export default function ContactLinksSection({
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
         {links.map((link, i) => {
-          const IconComp = (Icons as any)[link.icon_key] ?? Icons.Link2;
+          const IconComp = resolveSocialIcon(link.icon_key);
           return (
             <AnimatedSection key={link.id} delay={i * 0.06}>
               <a

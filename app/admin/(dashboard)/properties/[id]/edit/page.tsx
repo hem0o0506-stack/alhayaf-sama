@@ -12,7 +12,7 @@ export default async function EditPropertyPage({
   const supabase = createClient();
   const { data: property } = await supabase
     .from('properties')
-    .select('*, property_images(*)')
+    .select('*, property_images(*), property_internal_info(*)')
     .eq('id', params.id)
     .maybeSingle();
 

@@ -60,15 +60,14 @@ export default function LocationPicker({
     setResults([]);
   }, []);
 
-  async function handleSearch(e: React.FormEvent) {
-    e.preventDefault();
-    if (!search.trim()) return;
+  async function handleSearch(query: string) {
+    if (!query.trim()) return;
     setSearching(true);
     try {
       // بحث مجاني عن العناوين عبر OpenStreetMap Nominatim — بدون أي مفتاح API
       const res = await fetch(
         `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
-          search + ' السعودية'
+          query + ' السعودية'
         )}&limit=5&accept-language=ar`
       );
       const data = await res.json();
@@ -99,7 +98,13 @@ export default function LocationPicker({
       <input type="hidden" name="longitude" value={position?.[1] ?? ''} />
 
       <div className="relative mb-3">
-        <form onSubmit={handleSearch} className="flex gap-2">
+        {/* ملاحظة مهمة: هذا ليس عنصر <form> عمداً — لأن هذا المكوّن يُستخدم
+            داخل نموذج إضافة/تعديل العقار الرئيسي، ونماذج HTML المتداخلة
+            (form داخل form) غير صالحة ويتسبب سلوكها في المتصفح بإرسال
+            النموذج الخارجي بالكامل وإعادة تحميل الصفحة عند الضغط على "بحث" —
+            وهذا بالضبط سبب المشكلة السابقة. الزر هنا type="button" عادي
+            ويستدعي البحث مباشرة بدون أي Submit. */}
+        <div className="flex gap-2">
           <div className="relative flex-1">
             <Search
               size={16}
@@ -108,18 +113,25 @@ export default function LocationPicker({
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleSearch(search);
+                }
+              }}
               placeholder="ابحث عن حي أو مدينة... مثال: حي النقرة حائل"
               className="w-full rounded-lg border border-white/10 bg-surface-light py-2.5 pr-10 pl-4 text-sm outline-none focus:border-brand-gold"
             />
           </div>
           <button
-            type="submit"
+            type="button"
+            onClick={() => handleSearch(search)}
             disabled={searching}
             className="rounded-lg bg-brand-gold px-4 text-sm font-bold text-brand-black disabled:opacity-50"
           >
             {searching ? <Loader2 size={16} className="animate-spin" /> : 'بحث'}
           </button>
-        </form>
+        </div>
 
         {results.length > 0 && (
           <div className="absolute z-[1000] mt-1 w-full overflow-hidden rounded-lg border border-white/10 bg-surface-light shadow-lg">

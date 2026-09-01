@@ -5,8 +5,12 @@ import type { PropertyWithImages } from '@/types/database.types';
 
 export default function FeaturedProperties({
   properties,
+  title,
+  subtitle,
 }: {
   properties: PropertyWithImages[];
+  title?: string;
+  subtitle?: string;
 }) {
   if (!properties || properties.length === 0) return null;
 
@@ -15,9 +19,15 @@ export default function FeaturedProperties({
       <AnimatedSection className="mb-10 flex items-end justify-between">
         <div>
           <h2 className="text-2xl font-extrabold md:text-3xl">
-            العقارات <span className="gold-text-gradient">المميزة</span>
+            {title ? (
+              title
+            ) : (
+              <>
+                العقارات <span className="gold-text-gradient">المميزة</span>
+              </>
+            )}
           </h2>
-          <p className="mt-2 text-white/60">أفضل ما لدينا حالياً</p>
+          <p className="mt-2 text-white/60">{subtitle || 'أفضل ما لدينا حالياً'}</p>
         </div>
         <Link href="/properties" className="hidden text-sm text-gold-accent hover:underline md:block">
           عرض الكل ←
