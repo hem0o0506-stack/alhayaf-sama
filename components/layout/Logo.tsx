@@ -106,7 +106,7 @@ export default function Logo({ size = 'md', interactive = false }: LogoProps) {
           width={400}
           height={160}
           priority
-          className={`${sizes[size]} relative w-auto select-none object-contain drop-shadow-[0_4px_20px_rgba(255,215,0,0.3)]`}
+          className={`${sizes[size]} relative w-auto select-none object-contain drop-shadow-[0_4px_20px_rgba(212,175,55,0.3)]`}
         />
 
         {/* انعكاس خفيف أسفل الشعار */}

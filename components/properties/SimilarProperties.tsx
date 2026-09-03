@@ -5,8 +5,10 @@ import type { Property } from '@/types/database.types';
 
 export default async function SimilarProperties({
   current,
+  newBadgeDays,
 }: {
   current: Property;
+  newBadgeDays?: number;
 }) {
   const supabase = createClient();
 
@@ -35,7 +37,7 @@ export default async function SimilarProperties({
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {similar.map((property, i) => (
           <AnimatedSection key={property.id} delay={i * 0.06}>
-            <PropertyCard property={property as any} />
+            <PropertyCard property={property as any} newBadgeDays={newBadgeDays} />
           </AnimatedSection>
         ))}
       </div>

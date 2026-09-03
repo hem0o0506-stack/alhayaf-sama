@@ -21,10 +21,10 @@ const config: Config = {
         'gold-accent': 'rgb(var(--color-gold-text) / <alpha-value>)',
         'gold-mid': 'rgb(var(--color-gold-mid) / <alpha-value>)',
         brand: {
-          black: '#0A0A0A',
-          'black-light': '#141414',
-          gold: '#FFD700',
-          'gold-dark': '#C9A400',
+          black: '#0F1B2D',
+          'black-light': '#16283F',
+          gold: '#D4AF37',
+          'gold-dark': '#A8842A',
           white: '#FFFFFF',
         },
       },
@@ -32,8 +32,8 @@ const config: Config = {
         arabic: ['var(--font-arabic)', 'sans-serif'],
       },
       boxShadow: {
-        glow: '0 0 25px rgba(255, 215, 0, 0.35)',
-        'glow-lg': '0 0 60px rgba(255, 215, 0, 0.25)',
+        glow: '0 0 25px rgba(212, 175, 55, 0.35)',
+        'glow-lg': '0 0 60px rgba(212, 175, 55, 0.25)',
       },
       keyframes: {
         shimmer: {

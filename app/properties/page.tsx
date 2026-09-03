@@ -3,6 +3,7 @@ import PropertyFilters from '@/components/properties/PropertyFilters';
 import PropertiesViewToggle from '@/components/properties/PropertiesViewToggle';
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import PageViewTracker from '@/components/shared/PageViewTracker';
+import { getNewBadgeDays } from '@/lib/settings';
 
 export const revalidate = 30;
 
@@ -26,6 +27,7 @@ export default async function PropertiesPage({
   searchParams: SearchParams;
 }) {
   const supabase = createClient();
+  const newBadgeDays = await getNewBadgeDays();
   const page = Math.max(1, Number(searchParams.page ?? 1));
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
@@ -81,7 +83,7 @@ export default async function PropertiesPage({
 
       <PropertyFilters purposes={purposes} cityDistrictPairs={cityDistrictPairs} />
 
-      <PropertiesViewToggle properties={(pageItems ?? []) as any} />
+      <PropertiesViewToggle properties={(pageItems ?? []) as any} newBadgeDays={newBadgeDays} />
 
       {totalPages > 1 && (
         <div className="mt-10 flex justify-center gap-2">

@@ -9,7 +9,7 @@ import 'leaflet/dist/leaflet.css';
 const goldIcon = L.divIcon({
   className: '',
   html: `<div style="width:28px;height:28px;transform:translate(-6px,-24px)">
-    <svg viewBox="0 0 24 24" fill="#FFD700" stroke="#0A0A0A" stroke-width="1">
+    <svg viewBox="0 0 24 24" fill="#D4AF37" stroke="#0F1B2D" stroke-width="1">
       <path d="M12 0C7.6 0 4 3.6 4 8c0 5.4 7 15.5 7.3 16 .2.3.6.5 1 .5s.8-.2 1-.5C13.7 23.5 20 13.4 20 8c0-4.4-3.6-8-8-8z"/>
     </svg>
   </div>`,
@@ -39,9 +39,14 @@ function FlyTo({ position }: { position: [number, number] | null }) {
 export default function LocationPicker({
   initialLat,
   initialLng,
+  onResolved,
 }: {
   initialLat?: number | null;
   initialLng?: number | null;
+  /** يُستدعى بعد تحديد الموقع (بالضغط على الخريطة أو اختيار نتيجة بحث)
+   * بالمدينة والحي المُستخرجَين تلقائياً من الإحداثيات — تبقى الخانات
+   * قابلة للتعديل يدوياً من المستخدم بعد ذلك. */
+  onResolved?: (city: string, district: string) => void;
 }) {
   const hasInitial = !!(initialLat && initialLng);
   const [position, setPosition] = useState<[number, number] | null>(
@@ -55,10 +60,34 @@ export default function LocationPicker({
     delete (L.Icon.Default.prototype as any)._getIconUrl;
   }, []);
 
-  const handlePick = useCallback((lat: number, lng: number) => {
-    setPosition([lat, lng]);
-    setResults([]);
-  }, []);
+  const handlePick = useCallback(
+    (lat: number, lng: number) => {
+      setPosition([lat, lng]);
+      setResults([]);
+      reverseGeocode(lat, lng);
+    },
+    [] // eslint-disable-line react-hooks/exhaustive-deps
+  );
+
+  async function reverseGeocode(lat: number, lng: number) {
+    if (!onResolved) return;
+    try {
+      const res = await fetch(
+        `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=ar&zoom=16`
+      );
+      const data = await res.json();
+      const addr = data?.address ?? {};
+      const city: string = addr.city || addr.town || addr.county || addr.state || '';
+      const district: string =
+        addr.suburb || addr.neighbourhood || addr.quarter || addr.city_district || '';
+      if (city || district) {
+        onResolved(city, district);
+      }
+    } catch {
+      // فشل استخراج العنوان لا يجب أن يعطّل تحديد الموقع نفسه — المستخدم
+      // يستطيع كتابة المدينة والحي يدوياً في كل الأحوال
+    }
+  }
 
   async function handleSearch(query: string) {
     if (!query.trim()) return;
@@ -89,6 +118,7 @@ export default function LocationPicker({
     setPosition([r.lat, r.lng]);
     setResults([]);
     setSearch('');
+    reverseGeocode(r.lat, r.lng);
   }
 
   return (

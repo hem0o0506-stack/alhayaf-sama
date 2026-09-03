@@ -181,6 +181,26 @@ async function saveInternalInfo(supabase: any, propertyId: string, formData: For
   return error ? `فشل حفظ المعلومات الداخلية: ${error.message}` : null;
 }
 
+/** يحفظ الفيديوهات الجديدة المرفوعة مسبقاً للتخزين (رابطها فقط، الملف
+ * نفسه مرفوع بالفعل مباشرة من المتصفح) بربطها بالعقار بعد إنشائه/تعديله. */
+async function saveNewVideos(
+  supabase: any,
+  propertyId: string,
+  formData: FormData,
+  startOrder: number
+) {
+  const urls = formData.getAll('new_video_urls').map(String).filter(Boolean);
+  for (let i = 0; i < urls.length; i++) {
+    const { error } = await supabase.from('property_videos').insert({
+      property_id: propertyId,
+      video_url: urls[i],
+      sort_order: startOrder + i,
+    });
+    if (error) return `فشل ربط الفيديو بالعقار: ${error.message}`;
+  }
+  return null;
+}
+
 function revalidateAll(id?: string) {
   revalidatePath('/admin/properties');
   revalidatePath('/properties');
@@ -210,6 +230,9 @@ export async function createProperty(formData: FormData) {
   const internalErr = await saveInternalInfo(supabase, property.id, formData);
   if (internalErr) return { error: internalErr };
 
+  const videoErr = await saveNewVideos(supabase, property.id, formData, 0);
+  if (videoErr) return { error: videoErr };
+
   revalidateAll(property.id);
   return { success: true, id: property.id };
 }
@@ -230,6 +253,11 @@ export async function updateProperty(id: string, formData: FormData) {
 
   const internalErr = await saveInternalInfo(supabase, id, formData);
   if (internalErr) return { error: internalErr };
+
+  // فيديوهات جديدة مضافة أثناء التعديل — نستخدم رقماً تصاعدياً كبيراً
+  // لضمان ترتيبها بعد أي فيديوهات موجودة مسبقاً بدون الحاجة لاستعلام إضافي
+  const videoErr = await saveNewVideos(supabase, id, formData, Date.now());
+  if (videoErr) return { error: videoErr };
 
   revalidateAll(id);
   return { success: true };

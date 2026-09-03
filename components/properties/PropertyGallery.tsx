@@ -9,15 +9,22 @@ import type { PropertyImage } from '@/types/database.types';
 export default function PropertyGallery({
   images,
   videoUrl,
+  videos,
 }: {
   images: PropertyImage[];
+  /** فيديو واحد قديم (للتوافق مع البيانات السابقة) */
   videoUrl?: string | null;
+  /** قائمة فيديوهات متعددة (النظام الجديد) */
+  videos?: string[];
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [showVideo, setShowVideo] = useState(false);
+  const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
 
   const sorted = [...images].sort((a, b) => a.sort_order - b.sort_order);
+
+  // دمج الفيديو القديم (إن وُجد) مع قائمة الفيديوهات المتعددة الجديدة
+  const allVideos = [...(videoUrl ? [videoUrl] : []), ...(videos ?? [])];
 
   function next() {
     setActiveIndex((i) => (i + 1) % sorted.length);
@@ -26,7 +33,7 @@ export default function PropertyGallery({
     setActiveIndex((i) => (i - 1 + sorted.length) % sorted.length);
   }
 
-  if (sorted.length === 0 && !videoUrl) {
+  if (sorted.length === 0 && allVideos.length === 0) {
     return (
       <div className="flex aspect-video items-center justify-center rounded-2xl bg-surface-light text-white/30">
         لا توجد صور لهذا العقار
@@ -79,14 +86,20 @@ export default function PropertyGallery({
             <Image src={img.image_url} alt="" fill sizes="96px" className="object-cover" />
           </button>
         ))}
-        {videoUrl && (
+        {allVideos.map((_, i) => (
           <button
-            onClick={() => setShowVideo(true)}
-            className="flex h-16 w-24 shrink-0 items-center justify-center rounded-lg bg-surface-light text-gold-accent"
+            key={`video-${i}`}
+            onClick={() => setActiveVideoIndex(i)}
+            className="relative flex h-16 w-24 shrink-0 items-center justify-center rounded-lg bg-surface-light text-gold-accent"
           >
             <PlayCircle size={24} />
+            {allVideos.length > 1 && (
+              <span className="absolute bottom-1 right-1 text-[10px] text-white/50">
+                {i + 1}
+              </span>
+            )}
           </button>
-        )}
+        ))}
       </div>
 
       {/* Lightbox */}
@@ -139,22 +152,22 @@ export default function PropertyGallery({
 
       {/* Video modal */}
       <AnimatePresence>
-        {showVideo && videoUrl && (
+        {activeVideoIndex !== null && allVideos[activeVideoIndex] && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
-            onClick={() => setShowVideo(false)}
+            onClick={() => setActiveVideoIndex(null)}
           >
             <button
               className="absolute top-5 left-5 text-white"
-              onClick={() => setShowVideo(false)}
+              onClick={() => setActiveVideoIndex(null)}
             >
               <X size={28} />
             </button>
             <video
-              src={videoUrl}
+              src={allVideos[activeVideoIndex]}
               controls
               autoPlay
               className="max-h-[80vh] w-full max-w-4xl rounded-xl"

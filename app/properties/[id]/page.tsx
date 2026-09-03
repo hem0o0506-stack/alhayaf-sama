@@ -11,7 +11,8 @@ import ShareButton from '@/components/shared/ShareButton';
 import TrackedContactButtons from '@/components/properties/TrackedContactButtons';
 import { STATUS_CONFIG, statusShowsOverlay } from '@/components/properties/StatusOverlay';
 import { formatPriceDisplay, buildPropertyWhatsAppLink } from '@/lib/utils';
-import { MapPin, CheckCircle2, Clock, Ban, Star, Calendar, Tag as TagIcon } from 'lucide-react';
+import { getNewBadgeDays } from '@/lib/settings';
+import { MapPin, CheckCircle2, Clock, Ban, Star, Calendar, Sparkles, Tag as TagIcon } from 'lucide-react';
 
 export const revalidate = 30;
 
@@ -26,18 +27,18 @@ async function getProperty(id: string) {
   const supabase = createClient();
   const { data } = await supabase
     .from('properties')
-    .select('*, property_images(*), property_links(*)')
+    .select('*, property_images(*), property_links(*), property_videos(*)')
     .eq('id', id)
     .eq('is_published', true)
     .maybeSingle();
   return data;
 }
 
-function isNew(publishedAt: string | null, createdAt: string) {
+function isNew(publishedAt: string | null, createdAt: string, maxDays: number) {
   const ref = publishedAt ?? createdAt;
   if (!ref) return false;
-  const days = (Date.now() - new Date(ref).getTime()) / (1000 * 60 * 60 * 24);
-  return days <= 14;
+  const elapsedDays = (Date.now() - new Date(ref).getTime()) / (1000 * 60 * 60 * 24);
+  return elapsedDays <= maxDays;
 }
 
 export async function generateMetadata({
@@ -114,7 +115,8 @@ export default async function PropertyDetailPage({
   const isUnavailable = statusShowsOverlay(property.status);
   const statusConfig = STATUS_CONFIG[property.status];
   const StatusIcon = statusConfig ? STATUS_ICONS[statusConfig.icon] : null;
-  const newBadge = isNew(property.published_at, property.created_at);
+  const newBadgeDays = await getNewBadgeDays();
+  const newBadge = isNew(property.published_at, property.created_at, newBadgeDays);
 
   const locationText = [property.district, property.city, property.region]
     .filter(Boolean)
@@ -153,7 +155,13 @@ export default async function PropertyDetailPage({
 
       <div className="grid gap-10 lg:grid-cols-5">
         <AnimatedSection className="lg:col-span-3">
-          <PropertyGallery images={property.property_images ?? []} videoUrl={property.video_url} />
+          <PropertyGallery
+            images={property.property_images ?? []}
+            videoUrl={property.video_url}
+            videos={(property.property_videos ?? [])
+              .sort((a: any, b: any) => a.sort_order - b.sort_order)
+              .map((v: any) => v.video_url)}
+          />
         </AnimatedSection>
 
         <AnimatedSection direction="left" className="lg:col-span-2">
@@ -175,8 +183,9 @@ export default async function PropertyDetailPage({
               </span>
             )}
             {newBadge && (
-              <span className="rounded-full bg-blue-500 px-3 py-1 text-xs font-bold text-white">
-                🆕 جديد
+              <span className="flex items-center gap-1 rounded-full border border-brand-gold bg-surface/90 px-3 py-1 text-xs font-bold text-gold-accent backdrop-blur-sm">
+                <Sparkles size={12} />
+                جديد
               </span>
             )}
           </div>
@@ -348,7 +357,7 @@ export default async function PropertyDetailPage({
         )}
       </div>
 
-      <SimilarProperties current={property} />
+      <SimilarProperties current={property} newBadgeDays={newBadgeDays} />
     </div>
   );
 }

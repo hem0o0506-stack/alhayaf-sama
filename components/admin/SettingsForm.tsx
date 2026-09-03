@@ -187,6 +187,25 @@ export default function SettingsForm({
         </div>
       </FormSection>
 
+      {/* شارة العقار الجديد */}
+      <FormSection title={'شارة "جديد" على العقارات'}>
+        <div>
+          <label className={labelClass}>
+            عدد الأيام التي تبقى خلالها علامة &quot;جديد&quot; ظاهرة على العقار
+          </label>
+          <input
+            name="new_badge_days"
+            type="number"
+            min={1}
+            defaultValue={settings.new_badge_days || '14'}
+            className={inputClass}
+          />
+          <p className="mt-1 text-xs text-white/40">
+            تُحسب من تاريخ نشر العقار — بعد انتهاء هذه المدة تختفي العلامة تلقائياً.
+          </p>
+        </div>
+      </FormSection>
+
       <div className="sticky bottom-0 border-t border-white/10 bg-surface py-4">
         <Button type="submit" loading={isPending}>
           حفظ الإعدادات

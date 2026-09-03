@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import Button from '@/components/ui/Button';
 import ImageUploader from '@/components/admin/ImageUploader';
@@ -10,7 +10,7 @@ import PropertyLinksEditor from '@/components/admin/PropertyLinksEditor';
 import CustomTagsEditor from '@/components/admin/CustomTagsEditor';
 import LocationPicker from '@/components/admin/LocationPickerLoader';
 import InternalInfoSection from '@/components/admin/InternalInfoSection';
-import VideoUploader from '@/components/admin/VideoUploader';
+import PropertyVideosManager from '@/components/admin/PropertyVideosManager';
 import { createProperty, updateProperty } from '@/app/admin/(dashboard)/properties/actions';
 import {
   PROPERTY_TYPES,
@@ -32,6 +32,15 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [priceType, setPriceType] = useState(property?.price_type ?? 'fixed');
+  const cityRef = useRef<HTMLInputElement>(null);
+  const districtRef = useRef<HTMLInputElement>(null);
+
+  // يُستدعى عند تحديد الموقع من الخريطة — يعبّئ المدينة والحي تلقائياً
+  // مع إبقائهما قابلين للتعديل اليدوي الكامل بعد ذلك
+  function handleLocationResolved(city: string, district: string) {
+    if (city && cityRef.current) cityRef.current.value = city;
+    if (district && districtRef.current) districtRef.current.value = district;
+  }
 
   function handleSubmit(formData: FormData) {
     setError(null);
@@ -195,7 +204,12 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
           <div>
             <label className={labelClass}>المدينة</label>
-            <input name="city" defaultValue={property?.city ?? ''} className={inputClass} />
+            <input
+              ref={cityRef}
+              name="city"
+              defaultValue={property?.city ?? ''}
+              className={inputClass}
+            />
           </div>
           <div>
             <label className={labelClass}>المنطقة</label>
@@ -203,7 +217,12 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
           </div>
           <div>
             <label className={labelClass}>الحي</label>
-            <input name="district" defaultValue={property?.district ?? ''} className={inputClass} />
+            <input
+              ref={districtRef}
+              name="district"
+              defaultValue={property?.district ?? ''}
+              className={inputClass}
+            />
           </div>
         </div>
         <div>
@@ -222,7 +241,11 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
           <label className={labelClass}>
             موقع العقار على الخريطة (اختياري — لإظهاره في خريطة الموقع)
           </label>
-          <LocationPicker initialLat={property?.latitude} initialLng={property?.longitude} />
+          <LocationPicker
+            initialLat={property?.latitude}
+            initialLng={property?.longitude}
+            onResolved={handleLocationResolved}
+          />
         </div>
       </FormSection>
 
@@ -353,8 +376,12 @@ export default function PropertyForm({ property }: { property?: PropertyWithImag
       <FormSection title="8. الصور والفيديوهات" defaultOpen>
         <ImageUploader name="images" existingImages={property?.property_images ?? []} />
         <div className="mt-4">
-          <label className={labelClass}>فيديو العقار</label>
-          <VideoUploader fieldName="video_url" initialVideoUrl={property?.video_url} />
+          <label className={labelClass}>فيديوهات العقار (يمكن إضافة أكثر من فيديو)</label>
+          <PropertyVideosManager
+            propertyId={property?.id}
+            legacyVideoUrl={property?.video_url}
+            existingVideos={property?.property_videos ?? []}
+          />
         </div>
       </FormSection>
 

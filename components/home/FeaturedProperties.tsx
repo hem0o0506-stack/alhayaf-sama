@@ -7,10 +7,12 @@ export default function FeaturedProperties({
   properties,
   title,
   subtitle,
+  newBadgeDays,
 }: {
   properties: PropertyWithImages[];
   title?: string;
   subtitle?: string;
+  newBadgeDays?: number;
 }) {
   if (!properties || properties.length === 0) return null;
 
@@ -37,7 +39,7 @@ export default function FeaturedProperties({
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {properties.map((property, i) => (
           <AnimatedSection key={property.id} delay={i * 0.08}>
-            <PropertyCard property={property} />
+            <PropertyCard property={property} newBadgeDays={newBadgeDays} />
           </AnimatedSection>
         ))}
       </div>

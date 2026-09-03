@@ -107,7 +107,7 @@ export default function PropertyFilters({
       </div>
 
       {showAdvanced && (
-        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
+        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
           <select
             defaultValue={searchParams.get('category') ?? ''}
             onChange={(e) => updateParam('category', e.target.value)}
@@ -138,28 +138,6 @@ export default function PropertyFilters({
               ))}
             </select>
           )}
-
-          <input
-            type="number"
-            placeholder="أقل سعر"
-            defaultValue={searchParams.get('min_price') ?? ''}
-            onChange={(e) => updateParam('min_price', e.target.value)}
-            className="rounded-lg border border-white/10 bg-surface px-3 py-2 text-sm outline-none focus:border-brand-gold"
-          />
-          <input
-            type="number"
-            placeholder="أعلى سعر"
-            defaultValue={searchParams.get('max_price') ?? ''}
-            onChange={(e) => updateParam('max_price', e.target.value)}
-            className="rounded-lg border border-white/10 bg-surface px-3 py-2 text-sm outline-none focus:border-brand-gold"
-          />
-          <input
-            type="number"
-            placeholder="المساحة (م²)"
-            defaultValue={searchParams.get('area') ?? ''}
-            onChange={(e) => updateParam('area', e.target.value)}
-            className="rounded-lg border border-white/10 bg-surface px-3 py-2 text-sm outline-none focus:border-brand-gold"
-          />
         </div>
       )}
     </div>

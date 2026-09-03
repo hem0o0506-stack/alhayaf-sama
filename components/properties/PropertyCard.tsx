@@ -24,17 +24,19 @@ const CATEGORY_LABELS: Record<string, string> = {
   investment: 'استثماري',
 };
 
-function isNew(publishedAt: string | null, createdAt: string) {
+function isNew(publishedAt: string | null, createdAt: string, days: number) {
   const ref = publishedAt ?? createdAt;
   if (!ref) return false;
-  const days = (Date.now() - new Date(ref).getTime()) / (1000 * 60 * 60 * 24);
-  return days <= 14;
+  const elapsedDays = (Date.now() - new Date(ref).getTime()) / (1000 * 60 * 60 * 24);
+  return elapsedDays <= days;
 }
 
 export default function PropertyCard({
   property,
+  newBadgeDays = 14,
 }: {
   property: PropertyWithImages;
+  newBadgeDays?: number;
 }) {
   const cover =
     property.property_images?.find((i) => i.is_cover) ??
@@ -42,7 +44,7 @@ export default function PropertyCard({
 
   const hasOverlay = statusShowsOverlay(property.status);
   const statusLabelText = STATUS_CONFIG[property.status]?.label;
-  const newBadge = isNew(property.published_at, property.created_at);
+  const newBadge = isNew(property.published_at, property.created_at, newBadgeDays);
 
   const details: { icon: typeof Ruler; text: string }[] = [];
   if (property.area_sqm) details.push({ icon: Ruler, text: `${property.area_sqm} م²` });
@@ -102,7 +104,7 @@ export default function PropertyCard({
             </span>
           )}
           {newBadge && (
-            <span className="flex items-center gap-1 rounded-full bg-blue-500 px-2.5 py-1 text-xs font-bold text-white">
+            <span className="flex items-center gap-1 rounded-full border border-brand-gold bg-surface/90 px-2.5 py-1 text-xs font-bold text-gold-accent backdrop-blur-sm">
               <Sparkles size={12} />
               جديد
             </span>

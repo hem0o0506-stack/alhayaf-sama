@@ -8,12 +8,14 @@ import CertificationsSection from '@/components/home/CertificationsSection';
 import OfficeInfoSection from '@/components/home/OfficeInfoSection';
 import PageViewTracker from '@/components/shared/PageViewTracker';
 import { isContentBlockVisibleNow } from '@/lib/contentSchedule';
+import { getNewBadgeDays } from '@/lib/settings';
 
 // إعادة توليد الصفحة كل 60 ثانية لضمان ظهور آخر تعديلات لوحة الإدارة بسرعة
 export const revalidate = 60;
 
 export default async function HomePage() {
   const supabase = createClient();
+  const newBadgeDays = await getNewBadgeDays();
 
   const [
     { data: settingsRows },
@@ -70,6 +72,7 @@ export default async function HomePage() {
         properties={featuredProperties ?? []}
         title={settings.home_featured_title}
         subtitle={settings.home_featured_subtitle}
+        newBadgeDays={newBadgeDays}
       />
       <SpecialPromoSection block={specialBlock} />
       <OfficeInfoSection />

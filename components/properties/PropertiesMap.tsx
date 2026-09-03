@@ -13,7 +13,7 @@ import type { PropertyWithImages } from '@/types/database.types';
 // أيقونة العلامة الذهبية المخصصة (بدل الأيقونة الافتراضية المكسورة في Next.js)
 const goldIcon = L.divIcon({
   className: '',
-  html: `<div style="background:#FFD700;width:16px;height:16px;border-radius:50%;border:3px solid #0A0A0A;box-shadow:0 0 8px rgba(255,215,0,0.8)"></div>`,
+  html: `<div style="background:#D4AF37;width:16px;height:16px;border-radius:50%;border:3px solid #0F1B2D;box-shadow:0 0 8px rgba(212,175,55,0.8)"></div>`,
   iconSize: [16, 16],
   iconAnchor: [8, 8],
 });
@@ -82,7 +82,7 @@ export default function PropertiesMap({
                     {property.title}
                   </p>
                   {price && (
-                    <p style={{ color: '#C9A400', fontWeight: 700, fontSize: 13 }}>
+                    <p style={{ color: '#A8842A', fontWeight: 700, fontSize: 13 }}>
                       {price}
                     </p>
                   )}
@@ -96,7 +96,7 @@ export default function PropertiesMap({
                       marginTop: 6,
                       fontSize: 12,
                       fontWeight: 700,
-                      color: '#C9A400',
+                      color: '#A8842A',
                     }}
                   >
                     عرض التفاصيل ←
